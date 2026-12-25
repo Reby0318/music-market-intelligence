@@ -35,6 +35,12 @@ Songs still holding near their peak at week eight go on to a 26-week run **47%**
 
 > **Recommendation: move the A&R and playlist decision gate from release-week velocity to week-8 retention.**
 
+### Earlier research
+
+Lech, Lehmann and Juul (2025) studied 65 years of the same chart. They had already shown that most songs now spend less time on it, that top songs last longer, that fewer new artists get in, and that songs follow a few typical paths. My results on shorter chart runs, types of hits and new artists overlap with theirs. This paper adds a focus on Top 40 songs, a simple four-type model based on speed and length of run, and a test of which early week best picks out lasting songs.
+
+Lech, M. E., Lehmann, S., & Juul, J. L. (2025). Is it getting harder to make a hit? Evidence from 65 years of US music chart history. EPJ Data Science. https://doi.org/10.1140/epjds/s13688-025-00571-9
+
 ---
 
 ## Repository contents

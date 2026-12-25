@@ -97,6 +97,8 @@ This is upstream of the fraud problem, the discovery problem, the artist-develop
 
 **Hypothesis (H2).** As the value of new releases has become harder to establish, consumption has shifted toward proven catalog, measurably crowding new music off the chart.
 
+**Earlier research.** Lech, Lehmann and Juul (2025) studied 65 years of the same chart. They had already shown that most songs now spend less time on it, that top songs last longer, that fewer new artists get in, and that songs follow a few typical paths. My results on shorter chart runs, types of hits and new artists overlap with theirs. This paper adds a focus on Top 40 songs, a simple four-type model based on speed and length of run, and a test of which early week best picks out lasting songs.
+
 **Why the Hot 100 is the right instrument.** Stream counts are not comparable across decades — the units changed. **Chart rank is a relative measure of demand within a market at a point in time**, so 1975 and 2025 remain comparable. It is also the only complete, free, login-free demand record covering both eras, which makes this analysis fully reproducible by anyone.
 
 ---
@@ -348,6 +350,9 @@ The scarce resource is no longer music. It is proof that anyone actually wants i
 
 **Primary data**
 - Billboard Hot 100 complete weekly archive — https://github.com/utdata/rwd-billboard-data
+
+**Earlier research**
+- Lech, M. E., Lehmann, S., & Juul, J. L. (2025). Is it getting harder to make a hit? Evidence from 65 years of US music chart history. EPJ Data Science. https://doi.org/10.1140/epjds/s13688-025-00571-9
 
 **Industry data and reporting**
 - IFPI, *Global Music Report 2026* — https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/
