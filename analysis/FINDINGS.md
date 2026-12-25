@@ -183,27 +183,36 @@ Generated directly from `data/processed/` by the pipeline. Every number in the p
 
 ## Table A6 — Predictive power of early chart signals
 
-Top 40 songs debuting 2018–2024 that survived 8+ weeks (n = 1,004). Rank is inverted, so a **negative** correlation is the intuitive direction: better position predicts a longer run.
+Top 40 songs debuting 2018–2024 that survived 8+ weeks (n = 947). Rank is inverted, so a **negative** correlation is the intuitive direction: better position predicts a longer run.
 
-| Early signal | Correlation with total chart run |
-|---|---|
-| Debut rank (week 1) | +0.107 |
-| Rank at week 2 | +0.016 |
-| Rank at week 4 | −0.149 |
-| Rank at week 6 | −0.294 |
-| **Rank at week 8** | **−0.380** |
+| Early signal | Correlation with total chart run | AUC for reaching 26+ weeks |
+|---|---|---|
+| Debut rank (week 1) | +0.104 | 0.47 |
+| Rank at week 2 | +0.010 | 0.51 |
+| Rank at week 4 | −0.160 | 0.59 |
+| Rank at week 6 | −0.306 | 0.66 |
+| **Rank at week 8** | **−0.393** | **0.70** |
+| Week-8 Retention Ratio | −0.202 | 0.67 |
 
 ### Week-8 Retention Ratio = (rank at week 8) ÷ (best rank in weeks 1–4)
 
 | Quintile | Ratio range | Median total run | Reached 26+ weeks |
 |---|---|---|---|
-| 1 (holding peak) | 0.07 – 0.74 | 25 wks | **48%** |
-| 2 | 0.74 – 1.08 | 25 wks | 45% |
-| 3 | 1.08 – 2.00 | 21 wks | 36% |
-| 4 | 2.00 – 4.33 | 19 wks | 19% |
-| 5 (collapsed) | 4.38 – 70.00 | 18 wks | **17%** |
+| 1 (holding peak) | 0.07 – 0.73 | 25 wks | **47%** |
+| 2 | 0.73 – 1.08 | 25 wks | 45% |
+| 3 | 1.08 – 2.07 | 21 wks | 35% |
+| 4 | 2.07 – 4.53 | 19 wks | 18% |
+| 5 (collapsed) | 4.55 – 70.00 | 18 wks | **17%** |
 
-**A song in the top retention quintile is 2.8× more likely to become a 26-week asset than one in the bottom quintile — measurable eight weeks after release.**
+**A song in the top retention quintile is 2.7× more likely to become a 26-week asset than one in the bottom quintile (95% range 1.9× to 4.5×, resampling artists) — measurable eight weeks after release.**
+
+AUC is the chance that a song reaching 26 weeks scores better than one that does not; 0.50 is a coin flip. Across **all** 1,652 Top 40 hits debuting 2018–2024, including those that left before week 8, debut rank correlates **+0.28** with total run.
+
+Reproduce this table with `python3 scripts/05_early_signals.py`.
+
+### The 20-week removal rule
+
+Billboard removes most songs that drop below No. 50 after 20 weeks. Runs ending at exactly week 20 made up 36.6% of Top 40 hits debuting in 1991–2000, 34.7% in 2001–2010, 24.7% in 2011–2017 and 11.6% in 2018–2024.
 
 
 ---

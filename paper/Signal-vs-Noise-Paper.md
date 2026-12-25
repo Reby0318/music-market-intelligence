@@ -5,7 +5,8 @@
 **Date:** August 2026
 **Repository:** https://github.com/Reby0318/music-market-intelligence
 **Data:** Billboard Hot 100, 355,087 song-weeks, 4 Aug 1958 – 22 Aug 2026
-**Tools:** Python (standard library only), Microsoft Excel, Tableau Public
+**Corrected:** December 2026 (chart-rule effect, week-8 sample and measures; see §7)
+**Tools:** Python (standard library only), Microsoft Excel
 
 ---
 
@@ -21,15 +22,15 @@ This paper measures how far that signal has degraded, using the one continuous, 
 
 **Five findings:**
 
-1. **Hits now arrive pre-peaked.** The share of Top 40 hits that peak in their very first chart week rose from **0.6% in 2000 to 72.7% in 2024**. Release week is no longer the start of a story; it is the whole story.
-2. **Commercial life has collapsed.** Median chart run for a Top 40 hit held rock-steady at **20 weeks for 23 consecutive years (1995–2017)**, then fell to **7 weeks by 2024** — a 65% reduction.
+1. **Hits now arrive pre-peaked.** The share of Top 40 hits that peak in their very first chart week rose from **5.1% in 1995 and 0.6% in 2000 to 72.7% in 2024**. Release week is no longer the start of a story; it is the whole story.
+2. **Commercial life has collapsed.** Median chart run for a Top 40 hit held at **20–22 weeks for 23 consecutive years (1995–2017)**, then fell to **7 weeks by 2024**. The earlier plateau partly reflects Billboard's rule for removing songs after 20 weeks (§4.1); the fall below it does not.
 3. **The middle of the market has been hollowed out.** The classic "Slow Burn" hit — built over time, long-lived — fell from **72% of Top 40 songs in the CD era to 26% since 2018**, while the "Spike" (fast peak, short life) grew from **0.5% to 55.6%**.
 4. **Older music is crowding out new music.** Chart slots held by songs that first charted 12+ months earlier ran below 2% for four decades; they reached **7.9% in 2025**. In December 2025, **21.2% of the chart was held by songs at least five years old**.
 5. **Breaking a new artist is getting harder.** Artists reaching the Top 10 for the first time fell to **14 in 2025**, the lowest count since 2010–2011, against a 1960s baseline of ~50.
 
-**The actionable result:** the metric the industry leans on hardest is the one that predicts least. Across all Top 40 hits from 2018–2024, **debut chart position has almost no relationship to how long a song ultimately lasts (r = +0.11 — and pointing the wrong way). Position at week eight is roughly three and a half times more informative (r = −0.38).** Songs still holding near their early peak at week eight go on to have a 26-week run **48% of the time; those that have collapsed do so only 17% of the time — a 2.8× difference.**
+**The actionable result:** the metric the industry leans on hardest is the one that predicts least. Across all 1,652 Top 40 hits that debuted in 2018–2024, **a better debut went with a slightly shorter run (r = +0.28). Among the 947 that lasted eight weeks, week-8 rank picks out the songs that reach 26 weeks far better than debut rank does (AUC 0.70 against 0.47, where 0.50 is a coin flip).** Songs still holding near their early peak at week eight go on to have a 26-week run **47% of the time; those that have collapsed do so only 17% of the time — a 2.7× difference (95% range 1.9× to 4.5×).**
 
-**Recommendation:** shift the primary evaluation metric from *release-week velocity* to *post-peak retention*. This paper proposes a **Week-8 Retention Ratio**, a segmentation model, and a Tableau decision dashboard that operationalise the shift for A&R, playlist, and catalog-acquisition teams.
+**Recommendation:** shift the primary evaluation metric from *release-week velocity* to *post-peak retention*. This paper proposes a **Week-8 Retention Ratio**, and a segmentation model that operationalise the shift for A&R, playlist, and catalog-acquisition teams.
 
 ---
 
@@ -177,7 +178,9 @@ A song still climbing the chart on the dataset's last day has not finished its r
 
 There is a clear structural break at **2018**. Before it, most hits climbed; after it, most hits land. By 2024, **almost three in four Top 40 hits never rose above their first week.**
 
-The chart half-life result is the most striking, because of how stable the baseline was: **20 weeks every single year from 1995 to 2017**, through the CD boom, the Napster collapse, the iTunes era and the arrival of streaming. Then it fell to 7 weeks in six years.
+The chart half-life result is the most striking. The median stayed at **20–22 weeks every year from 1995 to 2017**, through the CD boom, the Napster collapse, the iTunes era and the arrival of streaming. Then it fell to 7 weeks by 2024.
+
+**The plateau needs a caution.** Billboard removes most songs that drop below No. 50 after 20 weeks. Runs ending at exactly week 20 made up 36.6% of Top 40 hits debuting in 1991–2000, 34.7% in 2001–2010, 24.7% in 2011–2017 and 11.6% in 2018–2024. A median of exactly 20 is therefore partly the rule's cut-off, not a pure measure of listener interest. The rule cannot explain the fall to 7, because it never ends a run before week 20.
 
 The two findings together describe a market in which a song's commercial life is compressed into its launch, and everything after launch is decay.
 
@@ -235,29 +238,32 @@ The long-run decline is partly structural — the chart itself became less perme
 
 If demand is front-loaded, the practical question becomes: **which early signal actually forecasts durability?**
 
-Testing every Top 40 song that debuted between 2018 and 2024 and survived at least eight weeks (n = 1,004), correlating chart position in each early week against eventual total chart run:
+Testing every Top 40 song that debuted between 2018 and 2024 and survived at least eight weeks (n = 947), correlating chart position in each early week against eventual total chart run:
 
-| Early signal | Correlation with total chart run |
-|---|---|
-| **Debut rank (week 1)** | **+0.107** |
-| Rank at week 2 | +0.016 |
-| Rank at week 4 | −0.149 |
-| Rank at week 6 | −0.294 |
-| **Rank at week 8** | **−0.380** |
+| Early signal | Correlation with total chart run | AUC for reaching 26+ weeks |
+|---|---|---|
+| **Debut rank (week 1)** | **+0.104** | **0.47** |
+| Rank at week 2 | +0.010 | 0.51 |
+| Rank at week 4 | −0.160 | 0.59 |
+| Rank at week 6 | −0.306 | 0.66 |
+| **Rank at week 8** | **−0.393** | **0.70** |
+| Week-8 Retention Ratio (defined below) | −0.202 | 0.67 |
 
-Because rank is inverted (1 is best), a negative correlation is the intuitive one: a better position predicts a longer run. **Debut rank's correlation is not merely weak, it is positive — a stronger debut is very slightly associated with a *shorter* life.** Debut position is close to noise. Week-8 position carries roughly **three and a half times** the information, in the correct direction.
+AUC is the chance that a song reaching 26 weeks scores better on the signal than one that does not. A coin flip scores 0.50 and a perfect signal 1.00.
+
+Because rank is inverted (1 is best), a negative correlation is the intuitive one: a better position predicts a longer run. **Debut rank's correlation is not merely weak, it is positive — a stronger debut is very slightly associated with a *shorter* life.** Debut position does no better than a coin flip at picking lasting songs (AUC 0.47); week-8 position does clearly better (0.70). Across all 1,652 hits, including those that left before week eight, the debut correlation is **+0.28**: high debuts are more often short-lived spikes. Week-8 rank alone scores slightly higher than the retention ratio, so the ratio's advantage is that it is easy to read, not that it predicts best.
 
 Turning this into a decision rule, define the **Week-8 Retention Ratio** = *(rank at week 8) ÷ (best rank achieved in weeks 1–4)*. A ratio near 1.0 means a song is holding its peak; 5.0 means it has fallen to a fifth of its early standing.
 
 | Retention quintile | Ratio range | Median total run | Reached 26+ weeks |
 |---|---|---|---|
-| 1 (holding) | 0.07 – 0.74 | 25 wks | **48%** |
-| 2 | 0.74 – 1.08 | 25 wks | 45% |
-| 3 | 1.08 – 2.00 | 21 wks | 36% |
-| 4 | 2.00 – 4.33 | 19 wks | 19% |
-| 5 (collapsing) | 4.38 – 70.00 | 18 wks | **17%** |
+| 1 (holding) | 0.07 – 0.73 | 25 wks | **47%** |
+| 2 | 0.73 – 1.08 | 25 wks | 45% |
+| 3 | 1.08 – 2.07 | 21 wks | 35% |
+| 4 | 2.07 – 4.53 | 19 wks | 18% |
+| 5 (collapsing) | 4.55 – 70.00 | 18 wks | **17%** |
 
-A song in the top retention quintile is **2.8× more likely** to become a durable, 26-week asset than one in the bottom quintile. That is a decision-grade separation available **eight weeks after release** — early enough to reallocate marketing spend, playlist pitches, and tour and sync investment.
+A song in the top retention quintile is **2.7× more likely** to become a durable, 26-week asset than one in the bottom quintile. Resampling by artist gives a 95% range of 1.9× to 4.5×. This has not yet been tested on songs outside the 2018–2024 group. The separation is available **eight weeks after release** — early enough to reallocate marketing spend, playlist pitches, and tour and sync investment.
 
 ---
 
@@ -277,14 +283,14 @@ Seen this way, the industry's separate crises are one crisis. Fraud detection, A
 
 ### 6.1 For streaming platforms (Spotify, Apple Music, Amazon Music, YouTube Music, Deezer)
 
-1. **Replace release-week velocity with retention in editorial decisioning.** Playlist performance review at week 8, using a retention ratio rather than a raw stream count, separates durable from transient at 2.8× resolution. Applied to editorial slots, this reduces the churn that trains listeners to expect disposable music.
+1. **Replace release-week velocity with retention in editorial decisioning.** Playlist performance review at week 8, using a retention ratio rather than a raw stream count, separates durable from transient songs by a factor of about 2.7. Applied to editorial slots, this reduces the churn that trains listeners to expect disposable music.
 2. **Make retention the fraud filter, not volume.** A 1,000-stream threshold penalises the 87% of legitimate tracks below it. Retention shape — whether listening persists, repeats, and comes from returning listeners — is far harder to fake cheaply than raw volume, and does not tax small legitimate artists.
 3. **Label AI-generated content and report it as a distinct consumption category.** Deezer already tags it and reports 1–3% of streams. Making that disclosure standard turns an existential unknown into a manageable, measured line item, and gives licensors a basis for pricing.
 4. **Price the superfan tier on retention data, not on hope.** Spotify's own data shows ~2% of an artist's listeners drive 18% of streams, yet the "Music Pro" tier has stalled on product definition. Retention segmentation identifies exactly who those listeners are and what they persist with — the necessary input for a tier that has so far been defined by perks rather than by evidence.
 
 ### 6.2 For major labels (Universal, Sony, Warner)
 
-1. **Move the A&R decision gate from week 1 to week 8.** Signing and marketing escalation triggered by debut performance is triggered by noise (r = +0.11). Rebuild the gate on retention. This is a scheduling change, not a technology purchase.
+1. **Move the A&R decision gate from week 1 to week 8.** Signing and marketing escalation triggered by debut performance rests on a signal no better than a coin flip (AUC 0.47). Rebuild the gate on retention. This is a scheduling change, not a technology purchase.
 2. **Budget explicitly against the Spike.** If 55.6% of Top 40 songs are now Spikes and only 12.1% are Instant Standards, marketing plans that assume a long tail are mispriced for the majority of releases. Model the two outcomes separately.
 3. **Rebuild the middle of the funnel.** The Slow Burn's fall from 72% to 26% removed the development path that produced durable careers. Artist development now has to be *funded* deliberately, because the market no longer produces it as a by-product.
 4. **Use durability, not volume, to price AI licensing and catalog acquisition.** With the Suno and Udio settlements moving toward licensed models in 2026, catalog valuation is live commercial work. Durability metrics — retention, re-entry behaviour, seasonal persistence — describe which recordings hold value; cumulative stream counts, inflated by an era of fraud, do not.
@@ -307,12 +313,13 @@ Seen this way, the industry's separate crises are one crisis. Fraud detection, A
 Stated plainly, because they bound what these findings support.
 
 1. **The Hot 100 is a US chart.** Findings describe the US market. The fastest-growing markets in 2025 were Latin America (+17.1%), MENA (+15.2%) and Sub-Saharan Africa (+15.2%), and this dataset says nothing about them.
-2. **Billboard's methodology changed during the study period.** Streaming entered the formula in 2007, on-demand and video weighting in 2013, and rules limiting how many tracks from one album may chart simultaneously were revised around 2019–2021. **The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.** The direction and magnitude of the trend are robust; the exact break year is not attributable to consumer behaviour alone.
+2. **Billboard's methodology changed during the study period.** Streaming entered the formula in 2007, on-demand and video weighting in 2013, and rules limiting how many tracks from one album may chart simultaneously were revised around 2019–2021. Billboard also tightened its rules for removing older songs in October 2025, so 2025 and later are not directly comparable. **The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.** The direction and magnitude of the trend are robust; the exact break year is not attributable to consumer behaviour alone.
 3. **Rank is relative, not absolute.** The chart shows demand *ranking*, not demand *volume*. It cannot measure the long tail — which is precisely where the AI and fraud problems concentrate. External sources are used for that layer.
 4. **Duo billings are counted as one act.** Splitting on `&` would corrupt band names (§3.2), so "Post Malone & Swae Lee" is one act here. This slightly understates collaboration counts and breakthrough counts, since an artist first appearing via a shared billing is not counted separately.
-5. **The week-8 analysis conditions on survival.** Only songs that lasted at least eight weeks can be measured at week eight (n = 1,004), so the correlations describe songs that survived, not all releases. The effect on non-survivors is likely larger, not smaller.
-6. **The 2025 partial reversion is unexplained.** Debut-Peak Rate fell to 55.7% and half-life rose to 17 weeks in 2025. As a censored cohort, this may be an artefact; it may also be a genuine turn. It should not be read either way until 2027 data closes it.
-7. **Correlation is not causation.** Week-8 retention predicts durability; it does not establish what causes durability.
+5. **The week-8 analysis conditions on survival.** Only songs that lasted at least eight weeks can be measured at week eight (n = 947), so those figures describe songs that survived, not all releases. An earlier version of this paper reported n = 1,004 and described the week-8 group as all Top 40 hits; both are corrected here.
+6. **The 20-week removal rule cuts runs short.** Many runs that end at week 20 would have continued without it (§4.1). A survival model that treats those runs as cut off is the right next step.
+7. **The 2025 partial reversion is unexplained.** Debut-Peak Rate fell to 55.7% and half-life rose to 17 weeks in 2025. As a censored cohort, this may be an artefact; it may also be a genuine turn. It should not be read either way until 2027 data closes it.
+8. **Correlation is not causation.** Week-8 retention predicts durability; it does not establish what causes durability.
 
 ---
 
@@ -327,11 +334,11 @@ Stated plainly, because they bound what these findings support.
 
 ## 9. Conclusion
 
-The recorded music industry is growing and simultaneously losing its ability to tell what is working. Sixty-eight years of chart data show a market that has moved from *building* hits to *launching* them: 72.7% of Top 40 hits now peak in week one, their median commercial life has fallen from 20 weeks to 7, and the developing hit that once made up 72% of the market now makes up 26%. In its place, proven catalog has taken 7.9% of the chart year-round and over a fifth of it each December, while the number of artists breaking into the Top 10 fell to 14 in 2025.
+The recorded music industry is growing and simultaneously losing its ability to tell what is working. Sixty-eight years of chart data show a market that has moved from *building* hits to *launching* them: 72.7% of Top 40 hits now peak in week one, their median chart life has fallen from 20–22 weeks to 7, and the developing hit that once made up 72% of the market now makes up 26%. In its place, proven catalog has taken 7.9% of the chart year-round and over a fifth of it each December, while the number of artists breaking into the Top 10 fell to 14 in 2025.
 
 Against that backdrop, 106,000 new tracks a day and an upload stream that is now more than half machine-generated are not the disease. They are what happens when the cost of supply falls to zero and no reliable verification layer exists.
 
-The industry's most valuable unsolved problem is measurement: **separating durable human demand from manufactured attention.** This analysis shows that the separation is achievable with data companies already hold, that the metric currently relied on is close to noise, and that a better one is available eight weeks after release with a 2.8× lift in predictive power.
+The industry's most valuable unsolved problem is measurement: **separating durable human demand from manufactured attention.** This analysis shows that the separation is achievable with data companies already hold, that the metric currently relied on predicts lasting hits no better than a coin flip, and that a better one is available eight weeks after release.
 
 The scarce resource is no longer music. It is proof that anyone actually wants it.
 

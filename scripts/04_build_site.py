@@ -196,11 +196,11 @@ def main():
         "segments": stacked_bars(
             [era_labels[e] for e in eras], seg_order, matrix_lbl, short),
         "quintiles": quintile_bars([
-            ("1 — holding peak", "0.07–0.74", "25 wks", 48),
-            ("2", "0.74–1.08", "25 wks", 45),
-            ("3", "1.08–2.00", "21 wks", 36),
-            ("4", "2.00–4.33", "19 wks", 19),
-            ("5 — collapsed", "4.38–70.0", "18 wks", 17)]),
+            ("1 — holding peak", "0.07–0.73", "25 wks", 47),
+            ("2", "0.73–1.08", "25 wks", 45),
+            ("3", "1.08–2.07", "21 wks", 35),
+            ("4", "2.07–4.53", "19 wks", 18),
+            ("5 — collapsed", "4.55–70.0", "18 wks", 17)]),
     }
     legend = "".join(
         f'<span class="key"><i style="background:var({PALETTE[j]})"></i>{esc(short[s])}</span>'

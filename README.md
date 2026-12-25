@@ -3,7 +3,7 @@
 
 A business-intelligence analysis of **68 years of Billboard Hot 100 data (355,087 song-weeks, 1958–2026)**, measuring how the music industry's demand signal broke — and proposing a better metric to replace it.
 
-**[Read the full paper →](paper/Signal-vs-Noise-Paper.md)** · **[Live project site →](https://Reby0318.github.io/music-market-intelligence/)** · **[Tableau dashboards →](YOUR_TABLEAU_URL)**
+**[Read the full paper →](paper/Signal-vs-Noise-Paper.md)** · **[Live project site →](https://Reby0318.github.io/music-market-intelligence/)**
 
 ---
 
@@ -21,15 +21,17 @@ The industry's binding constraint has flipped from supply to verification. Music
 
 | Finding | Then | Now |
 |---|---|---|
-| Top 40 hits peaking in **week one** | 0.6% (2000) | **72.7% (2024)** |
-| Median **chart life** of a hit | 20 weeks (every year 1995–2017) | **7 weeks (2024)** |
+| Top 40 hits peaking in **week one** | 5.1% (1995), 0.6% (2000) | **72.7% (2024)** |
+| Median **chart life** of a hit | 20–22 weeks (every year 1995–2017)* | **7 weeks (2024)** |
 | **"Slow Burn"** hits (built over time) | 72% of the market (CD era) | **26% (2018–present)** |
 | Chart held by music **over a year old** | under 2% for four decades | **7.9% (2025)** |
 | Artists reaching the **Top 10 for the first time** | ~50/year (1960s) | **14 (2025)** |
 
-**And the finding that matters commercially:** across all Top 40 hits from 2018–2024, **debut chart position barely predicts how long a song lasts (r = +0.11 — and pointing the wrong way). Position at week eight carries about 3.5× the information (r = −0.38).**
+\* Billboard removes most songs that fall below No. 50 after 20 weeks. About 35% of 1991–2010 hits end at exactly 20 weeks, so the old figure of 20 partly reflects that rule. The fall to 7 does not: the rule cannot end a run before week 20.
 
-Songs still holding near their peak at week eight go on to a 26-week run **48%** of the time. Songs that have collapsed do so **17%** of the time — a **2.8× separation**, available early enough to act on.
+**And the finding that matters commercially:** a strong debut does not predict a long run. Across all 1,652 Top 40 hits that debuted in 2018–2024, better debuts went with slightly *shorter* runs (r = +0.28). Among the 947 that lasted eight weeks, **week-8 rank picks out the songs that reach 26 weeks far better than debut rank does: AUC 0.70 against 0.47, where 0.50 is a coin flip.**
+
+Songs still holding near their peak at week eight go on to a 26-week run **47%** of the time. Songs that have collapsed do so **17%** of the time — a **2.7× separation** (95% range 1.9× to 4.5×), available early enough to act on. Reproduce these figures with `python3 scripts/05_early_signals.py`.
 
 > **Recommendation: move the A&R and playlist decision gate from release-week velocity to week-8 retention.**
 
@@ -106,7 +108,7 @@ Connect Tableau or Excel directly to these files. Full field definitions: **[dat
 | Tool | Role |
 |---|---|
 | **Python 3** (standard library only) | Download, clean, validate, aggregate |
-| **Tableau Public** (free) | Four interactive dashboards |
+| **Tableau** | Data extracts prepared for dashboards; none published yet |
 | **Microsoft Excel** | Independent reproduction of every finding |
 | **GitHub Pages** (free) | Project website |
 
@@ -119,10 +121,11 @@ Deliberately no paid tools, no cloud warehouse, and no third-party Python packag
 Stated up front, because they bound what the findings support:
 
 1. The Hot 100 is a **US chart** — it says nothing about Latin America, MENA or Africa, the fastest-growing markets of 2025.
-2. **Billboard changed its methodology** during the study period (streaming added 2007, video 2013, album-track rules revised ~2019–2021). The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.
+2. **Billboard changed its methodology** during the study period (streaming added 2007, video 2013, album-track rules revised ~2019–2021, and the rules for removing older songs tightened in October 2025). The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.
 3. **Rank is relative, not absolute** — it cannot measure the long tail, which is exactly where the AI and fraud problems concentrate.
-4. The week-8 analysis **conditions on survival** (n = 1,004 songs that lasted 8+ weeks).
-5. The 2025 partial reversion is **unexplained** and should not be read either way until 2027 data closes it.
+4. The week-8 analysis **conditions on survival** (n = 947 songs that lasted 8+ weeks).
+5. **The 20-week removal rule shapes chart life.** Runs that end at week 20 may reflect the rule rather than listeners.
+6. The 2025 partial reversion is **unexplained** and should not be read either way until 2027 data closes it.
 
 Full discussion in **[§7 of the paper](paper/Signal-vs-Noise-Paper.md#7-limitations)**.
 

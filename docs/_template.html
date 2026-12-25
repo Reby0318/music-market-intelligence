@@ -162,18 +162,17 @@ footer a{color:var(--text-secondary)}
     <div class="eyebrow">Music Industry Business Intelligence · August 2026</div>
     <h1>The music industry can no longer tell a hit from a spike.</h1>
     <p class="sub">Sixty-eight years of Billboard Hot 100 data show that the signal the
-      industry relies on to decide what to sign, playlist and pay for has quietly stopped
-      working — and that a far better one is available eight weeks after release.</p>
+      industry relies on to decide what to sign, playlist and pay for no longer picks out
+      lasting hits — and that a better one is available eight weeks after release.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/Reby0318/music-market-intelligence/blob/main/paper/Signal-vs-Noise-Paper.md">Read the paper</a>
-      <span class="btn pending" title="Dashboards in progress">Tableau dashboards — in progress</span>
       <a class="btn" href="https://github.com/Reby0318/music-market-intelligence">Code &amp; data</a>
     </div>
     <div class="meta">
       <div><b>355,087</b> song-weeks analysed</div>
       <div><b>1958–2026</b> full chart history</div>
       <div><b>32,688</b> songs · 8,837 artists</div>
-      <div><b>Python · Excel · Tableau</b> free tools only</div>
+      <div><b>Python · Excel</b> no paid data</div>
     </div>
   </div>
 </div>
@@ -241,14 +240,18 @@ footer a{color:var(--text-secondary)}
     </figure>
 
     <h3>2. Commercial life collapsed</h3>
-    <p>The median chart run for a Top 40 hit was <strong>20 weeks every single year from
+    <p>The median chart run for a Top 40 hit was <strong>20–22 weeks every year from
       1995 to 2017</strong> — through the CD boom, the Napster collapse, the iTunes era and
-      the arrival of streaming. Then it fell to seven weeks in six years.</p>
+      the arrival of streaming. Then it fell to seven weeks by 2024.</p>
+    <p><strong>One caution.</strong> Billboard removes most songs that drop below No. 50 after
+      20 weeks, and about 35% of 1991–2010 hits end at exactly week 20. The old plateau is
+      partly that rule. The fall to seven is not, because the rule never ends a run before
+      week 20.</p>
     <figure>
       <h4>Median chart run of a Top 40 hit</h4>
       <p class="fsub">Weeks on chart, by debut year, 1990–2024</p>
       {{half_life}}
-      <figcaption>Flat at 20 weeks for 23 consecutive years, then a 65% reduction.</figcaption>
+      <figcaption>20–22 weeks for 23 consecutive years, then a fall to 7.</figcaption>
     </figure>
 
     <h3>3. The developing hit has been hollowed out</h3>
@@ -298,25 +301,26 @@ footer a{color:var(--text-secondary)}
       whether a song becomes a durable asset?</p>
 
     <p>Testing every Top 40 song that debuted between 2018 and 2024 and survived at least
-      eight weeks (n = 1,004), correlating chart position in each early week against
+      eight weeks (n = 947), correlating chart position in each early week against
       eventual total chart run. Rank is inverted, so a <em>negative</em> correlation is the
       intuitive one: a better position predicts a longer run.</p>
 
     <div class="tw"><table>
-      <thead><tr><th>Early signal</th><th>Correlation with total chart run</th></tr></thead>
+      <thead><tr><th>Early signal</th><th>Correlation with total chart run</th><th>AUC for 26+ weeks</th></tr></thead>
       <tbody>
-        <tr><td>Debut rank (week 1)</td><td class="num">+0.107</td></tr>
-        <tr><td>Rank at week 2</td><td class="num">+0.016</td></tr>
-        <tr><td>Rank at week 4</td><td class="num">−0.149</td></tr>
-        <tr><td>Rank at week 6</td><td class="num">−0.294</td></tr>
-        <tr><td><strong>Rank at week 8</strong></td><td class="num"><strong>−0.380</strong></td></tr>
+        <tr><td>Debut rank (week 1)</td><td class="num">+0.104</td><td class="num">0.47</td></tr>
+        <tr><td>Rank at week 2</td><td class="num">+0.010</td><td class="num">0.51</td></tr>
+        <tr><td>Rank at week 4</td><td class="num">−0.160</td><td class="num">0.59</td></tr>
+        <tr><td>Rank at week 6</td><td class="num">−0.306</td><td class="num">0.66</td></tr>
+        <tr><td><strong>Rank at week 8</strong></td><td class="num"><strong>−0.393</strong></td><td class="num"><strong>0.70</strong></td></tr>
       </tbody>
     </table></div>
 
     <p><strong>Debut rank's correlation is not merely weak — it is positive.</strong> A
-      stronger debut is very slightly associated with a <em>shorter</em> life. Debut position
-      is close to noise. Week-8 position carries roughly three and a half times the
-      information, in the correct direction.</p>
+      stronger debut is very slightly associated with a <em>shorter</em> life. At
+      picking the songs that reach 26 weeks, debut rank does no better than a coin flip
+      (AUC 0.47, where 0.50 is a coin flip), while week-8 rank scores 0.70. Across all 1,652
+      hits, including those gone before week eight, the debut correlation is +0.28.</p>
 
     <h3>The Week-8 Retention Ratio</h3>
     <p>Define it as <strong>(rank at week 8) ÷ (best rank achieved in weeks 1–4)</strong>.
@@ -327,9 +331,9 @@ footer a{color:var(--text-secondary)}
       <h4>Probability of becoming a 26-week asset</h4>
       <p class="fsub">By Week-8 Retention Ratio quintile · Top 40 debuts 2018–2024</p>
       {{quintiles}}
-      <figcaption>A song in the top retention quintile is <strong>2.8× more likely</strong>
-        to become a durable asset than one in the bottom quintile — a decision-grade
-        separation available eight weeks after release.</figcaption>
+      <figcaption>A song in the top retention quintile is <strong>2.7× more likely</strong>
+        to become a durable asset than one in the bottom quintile (95% range
+        1.9× to 4.5×), measurable eight weeks after release.</figcaption>
     </figure>
 
     <div class="box">
@@ -392,7 +396,8 @@ footer a{color:var(--text-secondary)}
       <li>The Hot 100 is a <strong>US chart</strong>. It says nothing about Latin America
         (+17.1% in 2025), MENA or Africa — the fastest-growing markets in the world.</li>
       <li><strong>Billboard changed its methodology</strong> during the study period
-        (streaming added 2007, video 2013, album-track rules revised ~2019–21). The 2018
+        (streaming added 2007, video 2013, album-track rules revised ~2019–21, removal rules
+        tightened in October 2025). The 2018
         break coincides with the algorithmic era but is not cleanly separable from
         chart-policy change. The direction and magnitude are robust; the exact break year
         is not attributable to consumer behaviour alone.</li>
@@ -415,8 +420,7 @@ footer a{color:var(--text-secondary)}
       <a href="https://github.com/Reby0318/music-market-intelligence">Repository</a> ·
       <a href="https://github.com/Reby0318/music-market-intelligence/blob/main/paper/Signal-vs-Noise-Paper.md">Full paper</a> ·
       <a href="https://reby0318.github.io">Portfolio</a> ·
-      <a href="https://www.linkedin.com/in/tingyun-wu/">LinkedIn</a> ·
-      <span>Tableau Public — in progress</span>
+      <a href="https://www.linkedin.com/in/tingyun-wu/">LinkedIn</a>
     </p>
     <p class="small">Chart data from the public Billboard Hot 100 archive, used for
       non-commercial research. Billboard is a trademark of Billboard Media, LLC, which is
