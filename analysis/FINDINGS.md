@@ -228,3 +228,25 @@ Share of the December chart held by songs that first charted at least five years
 ---
 
 *Regenerate all tables: `python3 scripts/03_build_kpis.py`*
+
+---
+
+## Test on newer songs (added December 25, 2026)
+
+This test is newer than the paper. Songs debuted from January 2025 to April 4, 2026, and each had 39 weeks to play out. A song lasts if it spends 26 or more of those weeks on the chart. Ranges come from resampling artists. Reproduce with `scripts/06_newer_songs.py`.
+
+| Test | 2018–2024 | Newer songs |
+|---|---|---|
+| Debut rank | 0.42 (0.38 to 0.47) | 0.41 (0.28 to 0.52) |
+| Rank at week 4 | 0.78 (0.74 to 0.81) | 0.75 (0.67 to 0.83) |
+| **Rank at week 8** | 0.86 (0.83 to 0.89) | 0.86 (0.80 to 0.91) |
+| Gap, week 8 minus debut | 0.44 (0.39 to 0.49) | 0.45 (0.34 to 0.55) |
+| Target the 20-week rule can't touch, week 8 | 0.96 (0.95 to 0.97) | 0.95 (0.92 to 0.98) |
+| Without songs from big album releases, week 8 | 0.78 (0.75 to 0.82) | 0.77 (0.69 to 0.85) |
+| Day one: songs the artist debuted that week | 0.68 (0.63 to 0.73) | 0.64 (0.56 to 0.71) |
+
+**The rule:** the best cutoff on old songs was No. 73 at week 8. Among newer songs, 47% of the 118 that passed lasted, against 8% of the 137 that failed.
+
+**Checked after seeing the results, so treat as a hint:** 86 of the newer songs debuted on charts dated October 25, 2025 or later, when Billboard tightened its removal rules. Week 8 scored 0.88 for them and the debut 0.35.
+
+**Limits.** Later weeks always hold more information, so a rising score is expected. What matters is its size against what is left to gain. Including songs that have already left the chart makes the score higher than in the original test. Chart points (101 minus rank) are not streams or money.

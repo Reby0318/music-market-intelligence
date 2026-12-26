@@ -176,3 +176,15 @@ Speed-to-peak × longevity. Fast = peaked within 2 weeks. Long-lived = 20+ weeks
 Same fields as `chart_weeks_clean.csv`, trimmed to the 12 columns the
 dashboards use and filtered to 1990 onward, so it is small enough (~21 MB)
 to live in the repository. **Connect Tableau to this file.**
+
+---
+
+## `newer_songs.csv` — results of `06_newer_songs.py`
+
+| Field | Description |
+|---|---|
+| `test` | Which test |
+| `songs` | 2018-2024 or new songs |
+| `n`, `lasted` | Songs tested, and how many lasted |
+| `week` | Week after the debut |
+| `value`, `low`, `high` | AUC with its 95% range. For the rule and points rows, a percentage |
