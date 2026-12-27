@@ -188,3 +188,18 @@ to live in the repository. **Connect Tableau to this file.**
 | `n`, `lasted` | Songs tested, and how many lasted |
 | `week` | Week after the debut |
 | `value`, `low`, `high` | AUC with its 95% range. For the rule and points rows, a percentage |
+
+---
+
+## `fair_debut_test.csv` — results of `07_fair_debut_test.py`
+
+Use this file, not `newer_songs.csv`, for anything about the debut.
+
+| Field | Description |
+|---|---|
+| `measure` | AUC, share that lasted, or share of chart points left |
+| `group` | Debuted in the Top 40, or every Hot 100 debut |
+| `songs` | Debut period |
+| `n`, `lasted` | Songs tested, and how many lasted |
+| `week` | Week after the debut |
+| `value`, `low`, `high` | The result, with its 95% range for AUC |

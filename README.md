@@ -1,7 +1,7 @@
 # Signal vs. Noise
 ### Quantifying the Discovery Bottleneck in the Streaming Era
 
-A business-intelligence analysis of **68 years of Billboard Hot 100 data (355,087 song-weeks, 1958–2026)**, measuring how the music industry's demand signal broke — and proposing a better metric to replace it.
+A business-intelligence analysis of **68 years of Billboard Hot 100 data (355,087 song-weeks, 1958–2026)**, measuring how hits have changed, and which early chart week best shows which songs will last.
 
 **[Read the full paper →](paper/Signal-vs-Noise-Paper.md)** · **[Live project site →](https://Reby0318.github.io/music-market-intelligence/)**
 
@@ -29,27 +29,42 @@ The industry's binding constraint has flipped from supply to verification. Music
 
 \* Billboard removes most songs that fall below No. 50 after 20 weeks. About 35% of 1991–2010 hits end at exactly 20 weeks, so the old figure of 20 partly reflects that rule. The fall to 7 does not: the rule cannot end a run before week 20.
 
-**And the finding that matters commercially:** a strong debut does not predict a long run. Across all 1,652 Top 40 hits that debuted in 2018–2024, better debuts went with slightly *shorter* runs (r = +0.28). Among the 947 that lasted eight weeks, **week-8 rank picks out the songs that reach 26 weeks far better than debut rank does: AUC 0.70 against 0.47, where 0.50 is a coin flip.**
+**And the finding that matters commercially:** a high debut helps, but week eight tells you far more. Among songs that debuted in the Top 40, chart rank picks the lasting song from a pair **72 times in 100 at debut and 95 times in 100 at week eight**. A coin flip gets 50. The result is the same on newer songs the test had never used.
 
-Songs still holding near their peak at week eight go on to a 26-week run **47%** of the time. Songs that have collapsed do so **17%** of the time — a **2.7× separation** (95% range 1.9× to 4.5×), available early enough to act on. Reproduce these figures with `python3 scripts/05_early_signals.py`.
-
-> **Recommendation: move the A&R and playlist decision gate from release-week velocity to week-8 retention.**
-
-### Does it hold on newer songs?
-
-Yes. I froze the test and ran it on hits that debuted from January 2025 to April 2026.
-
-| | 2018–2024 | Newer songs |
+| Rank used | 2018–2024 (n = 1,184) | January 2025 to April 2026 (n = 182) |
 |---|---|---|
-| Original test: AUC at debut | 0.46 | 0.43 |
-| Original test: **AUC at week 8** | 0.70 (n = 948) | **0.70** (n = 159, range 0.61 to 0.78) |
-| Clean test: AUC at week 8, including songs that left early | 0.86 | 0.86 (n = 255) |
+| **Debut** | **0.72** (0.66 to 0.77) | **0.72** (0.59 to 0.81) |
+| Week 2 | 0.86 | 0.83 |
+| Week 4 | 0.92 | 0.89 |
+| Week 6 | 0.93 | 0.94 |
+| **Week 8** | **0.95** (0.93 to 0.96) | **0.95** (0.91 to 0.98) |
 
-The clean test counts calendar weeks, leaves out holiday songs and keeps songs that had already dropped off. The result also survived a target that Billboard's 20-week rule can't affect, and leaving out songs from big album releases.
+Numbers are AUC: the chance that a lasting song ranks above one that didn't last. A song lasts if it spends 26 or more of its first 39 weeks on the chart. Ranges come from resampling artists.
 
-**What waiting costs:** at week 8, a hit that lasts still has 78% of its first 39 weeks' chart points ahead. At week 4 it has 90%, but the signal is weaker (0.75).
+| Debut position | 2018–2024 | January 2025 to April 2026 |
+|---|---|---|
+| No. 1–10 | 78 of 310 lasted (25%) | 15 of 36 (42%) |
+| No. 11–20 | 23 of 287 (8%) | 7 of 33 (21%) |
+| No. 21–40 | 33 of 587 (6%) | 10 of 113 (9%) |
 
-Run `python3 scripts/06_newer_songs.py` after steps 1 and 2. The plan at the top was written before the results. The 2018–2024 count is 948, not 947, because the archive has grown since the paper.
+> **Recommendation: use the debut as a hint, check again at week four, and make the biggest spending decision at week eight.** At week eight, a newer song that lasts still has 72% of its first 39 weeks' chart points ahead.
+
+Reproduce with `python3 scripts/07_fair_debut_test.py` after steps 1 and 2.
+
+### Correction, December 26, 2026
+
+Earlier versions said the debut was no better than a coin flip (AUC 0.47). **That was wrong.** The test included only songs that reached the Top 40 at some point. A song that debuted at No. 100 was counted if it later climbed, but not if it vanished, which made low debuts look better than they are. The corrected test chooses songs by what is known on day one.
+
+The same check removed a second claim, that early chart positions have lost value over time. The debut scored about the same in every period since 1991:
+
+| Every Hot 100 debut | Debut rank | Week 8 rank |
+|---|---|---|
+| 1991–2004 | 0.60 | 0.83 |
+| 2005–2013 | 0.57 | 0.83 |
+| 2014–2017 | 0.57 | 0.88 |
+| 2018–2024 | 0.60 | 0.93 |
+
+The earlier tests are kept in `05_early_signals.py` and `06_newer_songs.py`, with a warning at the top of each.
 
 ### Earlier research
 
@@ -90,6 +105,7 @@ python3 scripts/03_build_kpis.py       # build the analysis tables
 | `song_summary.csv` | 32,688 | Lifecycle metrics + segment, one row per song |
 | `artist_summary.csv` | 8,837 | Career metrics, one row per artist |
 | `chart_weeks_tableau.csv` | 191,187 | 1990-present weekly extract for Tableau |
+| `fair_debut_test.csv` | 114 | Results of the corrected debut test |
 | `newer_songs.csv` | 86 | Results of the test on 2025–2026 songs |
 | `cleaning_log.txt` | — | Audit trail of every cleaning decision |
 
@@ -146,7 +162,7 @@ Stated up front, because they bound what the findings support:
 1. The Hot 100 is a **US chart** — it says nothing about Latin America, MENA or Africa, the fastest-growing markets of 2025.
 2. **Billboard changed its methodology** during the study period (streaming added 2007, video 2013, album-track rules revised ~2019–2021, and the rules for removing older songs tightened in October 2025). The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.
 3. **Rank is relative, not absolute** — it cannot measure the long tail, which is exactly where the AI and fraud problems concentrate.
-4. The original week-8 analysis **conditions on survival** (n = 947 songs that lasted 8+ weeks) and counts weeks on the chart, not calendar weeks. `06_newer_songs.py` removes both limits.
+4. **Later weeks always know more**, partly because songs that have left the chart by week 8 rarely return. The choice is how long a team can afford to wait. The newer group is small: 182 songs, of which 32 lasted.
 5. **The 20-week removal rule shapes chart life.** Runs that end at week 20 may reflect the rule rather than listeners.
 6. The 2025 partial reversion is **unexplained** and should not be read either way until 2027 data closes it.
 

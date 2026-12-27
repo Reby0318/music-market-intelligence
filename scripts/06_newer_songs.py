@@ -27,7 +27,12 @@ PLAN, written December 25, 2026, before any result for newer songs was computed
                 Share of a song's chart points (101 minus rank) still to come after each week.
   The rule    The rank cutoff that best splits old songs at week 8 (highest true minus false rate), then frozen.
 
-Run:  python3 scripts/06_newer_songs.py       (after 01 and 02; about a minute)
+CORRECTION, December 26, 2026
+  Every group above holds only songs that reached the Top 40 at some point. A song that debuted at No. 100
+  got in only if it later climbed, so the debut looks worse here than it is. Do not use the debut numbers
+  from this script. 07_fair_debut_test.py chooses songs by what is known on day one.
+
+Run:  python3 scripts/06_newer_songs.py       (after 01 and 02; under a minute)
 No third-party libraries required.
 """
 
@@ -43,8 +48,8 @@ WINDOW, LONG_RUN, GONE, RESAMPLES = 39, 26, 101, 1000
 WEEKS = (1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16)
 
 
-def load_songs():
-    """One record per Top 40 hit since 2018: rank in each calendar week after the debut."""
+def load_songs(everyone=False, since=2018):
+    """One record per Top 40 hit (or per charted song) since a given year: rank in each calendar week after the debut."""
     runs, info = defaultdict(list), {}
     with open(os.path.join(PROC, "chart_weeks_clean.csv"), encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
@@ -55,7 +60,7 @@ def load_songs():
     for key, run in runs.items():
         run.sort()
         first = run[0][0]
-        if first.year < 2018:
+        if first.year < since:
             continue
         by_week = {(d - first).days // 7 + 1: rank for d, rank in run}
         songs.append({"title": info[key][0], "artist": info[key][1], "holiday": info[key][2], "first": first,
@@ -66,7 +71,7 @@ def load_songs():
         s["together"] = together[s["artist"], s["first"]]
         s["lasted"] = sum(w <= WINDOW for w in s["week"]) >= LONG_RUN
         s["stayed_top40"] = sum(s["week"].get(w, GONE) <= 40 for w in range(9, 21)) >= 8
-    return [s for s in songs if s["hit"]], last
+    return [s for s in songs if everyone or s["hit"]], last
 
 
 def at(song, week):

@@ -11,6 +11,10 @@ CSVs committed in this repository.
   - Week-8 retention ratio by fifth, with a 95% range from resampling artists
   - Share of hits whose run ends at exactly 20 weeks (Billboard's removal rule)
 
+CORRECTION, December 26, 2026: these songs were chosen because they reached the Top 40 at some point,
+which hides low debuts that went nowhere. The debut numbers below are too low for that reason.
+Use 07_fair_debut_test.py for the debut.
+
 Run:  python3 scripts/05_early_signals.py
 No third-party libraries required.
 """

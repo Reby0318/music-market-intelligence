@@ -183,6 +183,8 @@ Generated directly from `data/processed/` by the pipeline. Every number in the p
 
 ## Table A6 — Predictive power of early chart signals
 
+> **Corrected December 26, 2026.** These songs were chosen because they reached the Top 40 at some point, which leaves out low debuts that went nowhere. The debut figures here are too low. Use the corrected test at the end of this file.
+
 Top 40 songs debuting 2018–2024 that survived 8+ weeks (n = 947). Rank is inverted, so a **negative** correlation is the intuitive direction: better position predicts a longer run.
 
 | Early signal | Correlation with total chart run | AUC for reaching 26+ weeks |
@@ -233,6 +235,8 @@ Share of the December chart held by songs that first charted at least five years
 
 ## Test on newer songs (added December 25, 2026)
 
+> **Corrected December 26, 2026.** These songs were chosen because they reached the Top 40 at some point, which leaves out low debuts that went nowhere. The debut figures here are too low. Use the corrected test at the end of this file.
+
 This test is newer than the paper. Songs debuted from January 2025 to April 4, 2026, and each had 39 weeks to play out. A song lasts if it spends 26 or more of those weeks on the chart. Ranges come from resampling artists. Reproduce with `scripts/06_newer_songs.py`.
 
 | Test | 2018–2024 | Newer songs |
@@ -250,3 +254,35 @@ This test is newer than the paper. Songs debuted from January 2025 to April 4, 2
 **Checked after seeing the results, so treat as a hint:** 86 of the newer songs debuted on charts dated October 25, 2025 or later, when Billboard tightened its removal rules. Week 8 scored 0.88 for them and the debut 0.35.
 
 **Limits.** Later weeks always hold more information, so a rising score is expected. What matters is its size against what is left to gain. Including songs that have already left the chart makes the score higher than in the original test. Chart points (101 minus rank) are not streams or money.
+
+---
+
+## Corrected debut test (December 26, 2026)
+
+Songs are chosen by what is known on day one: they **debuted** in the Top 40. Weeks are calendar weeks, holiday songs are left out, and songs that have left the chart stay in. Numbers are AUC. Reproduce with `scripts/07_fair_debut_test.py`.
+
+| Rank used | 2018–2024 (n = 1,184) | January 2025 to April 2026 (n = 182) |
+|---|---|---|
+| **Debut** | **0.72** (0.66 to 0.77) | **0.72** (0.59 to 0.81) |
+| Week 2 | 0.86 | 0.83 |
+| Week 4 | 0.92 | 0.89 |
+| Week 6 | 0.93 | 0.94 |
+| **Week 8** | **0.95** (0.93 to 0.96) | **0.95** (0.91 to 0.98) |
+
+| Debut position | 2018–2024 | January 2025 to April 2026 |
+|---|---|---|
+| No. 1–10 | 78 of 310 lasted (25%) | 15 of 36 (42%) |
+| No. 11–20 | 23 of 287 (8%) | 7 of 33 (21%) |
+| No. 21–40 | 33 of 587 (6%) | 10 of 113 (9%) |
+
+Across every song that debuted anywhere on the Hot 100, the debut scores 0.60 (n = 4,261) and 0.59 (n = 781, newer songs). Week 8 scores 0.93 and 0.95.
+
+**Has the debut lost value over time?** No sign of it.
+
+| Every Hot 100 debut | Debut rank | Week 8 rank |
+|---|---|---|
+| 1991–2004 | 0.60 | 0.83 |
+| 2005–2013 | 0.57 | 0.83 |
+| 2014–2017 | 0.57 | 0.88 |
+| 2018–2024 | 0.60 | 0.93 |
+

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Signal vs. Noise</title>
   <style>
@@ -11,7 +11,10 @@
     */
     html {
       color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
       background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
     }
     body {
       margin: 0 auto;
@@ -34,31 +37,11 @@
         font-size: 1.8em;
       }
     }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
     p {
       margin: 1em 0;
     }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
+    a, a:visited {
+      color: inherit;
     }
     img {
       max-width: 100%;
@@ -87,8 +70,11 @@
     blockquote {
       margin: 1em 0 1em 1.7em;
       padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
       color: #606060;
+      color: light-dark(#606060, #b6b6b6);
     }
     code {
       white-space: pre-wrap;
@@ -112,7 +98,7 @@
     }
     hr {
       border: none;
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       height: 1px;
       margin: 1em 0;
     }
@@ -129,11 +115,11 @@
     }
     tbody {
       margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
     }
     th {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid currentColor;
       padding: 0.25em 0.5em 0.25em 0.5em;
     }
     td {
@@ -155,9 +141,40 @@
     #TOC a:not(:hover) {
       text-decoration: none;
     }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -168,129 +185,22 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">Signal vs. Noise</h1>
-</header>
-<nav id="TOC" role="doc-toc">
-<ul>
-<li><a href="#signal-vs-noise" id="toc-signal-vs-noise">Signal vs.
-Noise</a>
-<ul>
-<li><a
-href="#quantifying-the-discovery-bottleneck-in-the-streaming-era-and-what-the-industry-should-measure-instead"
-id="toc-quantifying-the-discovery-bottleneck-in-the-streaming-era-and-what-the-industry-should-measure-instead">Quantifying
-the Discovery Bottleneck in the Streaming Era, and What the Industry
-Should Measure Instead</a></li>
-<li><a href="#executive-summary" id="toc-executive-summary">Executive
-Summary</a></li>
-<li><a href="#1-the-problem-the-industry-actually-needs-to-solve"
-id="toc-1-the-problem-the-industry-actually-needs-to-solve">1. The
-Problem the Industry Actually Needs to Solve</a>
-<ul>
-<li><a href="#11-the-market-is-healthy-the-signal-is-not"
-id="toc-11-the-market-is-healthy-the-signal-is-not">1.1 The market is
-healthy; the signal is not</a></li>
-<li><a
-href="#12-problem-one-supply-has-become-infinite-attention-has-not"
-id="toc-12-problem-one-supply-has-become-infinite-attention-has-not">1.2
-Problem one: supply has become infinite, attention has not</a></li>
-<li><a href="#13-problem-two-a-growing-share-of-the-signal-is-not-human"
-id="toc-13-problem-two-a-growing-share-of-the-signal-is-not-human">1.3
-Problem two: a growing share of the signal is not human</a></li>
-<li><a
-href="#14-problem-three-fraud-is-a-structural-tax-not-an-edge-case"
-id="toc-14-problem-three-fraud-is-a-structural-tax-not-an-edge-case">1.4
-Problem three: fraud is a structural tax, not an edge case</a></li>
-<li><a
-href="#15-problem-four-the-ai-licensing-settlement-makes-signal-quality-a-balance-sheet-issue"
-id="toc-15-problem-four-the-ai-licensing-settlement-makes-signal-quality-a-balance-sheet-issue">1.5
-Problem four: the AI licensing settlement makes signal quality a
-balance-sheet issue</a></li>
-<li><a href="#16-the-problem-stated-precisely"
-id="toc-16-the-problem-stated-precisely">1.6 The problem, stated
-precisely</a></li>
-</ul></li>
-<li><a href="#2-research-question-and-hypothesis"
-id="toc-2-research-question-and-hypothesis">2. Research Question and
-Hypothesis</a></li>
-<li><a href="#3-data-and-method" id="toc-3-data-and-method">3. Data and
-Method</a>
-<ul>
-<li><a href="#31-source" id="toc-31-source">3.1 Source</a></li>
-<li><a href="#32-cleaning" id="toc-32-cleaning">3.2 Cleaning</a></li>
-<li><a href="#33-the-five-kpis" id="toc-33-the-five-kpis">3.3 The five
-KPIs</a></li>
-<li><a href="#34-segmentation-model" id="toc-34-segmentation-model">3.4
-Segmentation model</a></li>
-<li><a href="#35-right-censoring-guard"
-id="toc-35-right-censoring-guard">3.5 Right-censoring guard</a></li>
-</ul></li>
-<li><a href="#4-findings" id="toc-4-findings">4. Findings</a>
-<ul>
-<li><a href="#41-finding-1--hits-now-arrive-pre-peaked"
-id="toc-41-finding-1--hits-now-arrive-pre-peaked">4.1 Finding 1 — Hits
-now arrive pre-peaked</a></li>
-<li><a href="#42-finding-2--the-developing-hit-has-been-hollowed-out"
-id="toc-42-finding-2--the-developing-hit-has-been-hollowed-out">4.2
-Finding 2 — The developing hit has been hollowed out</a></li>
-<li><a href="#43-finding-3--catalog-is-crowding-out-new-music"
-id="toc-43-finding-3--catalog-is-crowding-out-new-music">4.3 Finding 3 —
-Catalog is crowding out new music</a></li>
-<li><a href="#44-finding-4--fewer-artists-are-breaking-through"
-id="toc-44-finding-4--fewer-artists-are-breaking-through">4.4 Finding 4
-— Fewer artists are breaking through</a></li>
-<li><a
-href="#45-finding-5--the-metric-the-industry-trusts-most-predicts-least"
-id="toc-45-finding-5--the-metric-the-industry-trusts-most-predicts-least">4.5
-Finding 5 — The metric the industry trusts most predicts least</a></li>
-</ul></li>
-<li><a href="#5-interpretation-the-discovery-bottleneck"
-id="toc-5-interpretation-the-discovery-bottleneck">5. Interpretation:
-The Discovery Bottleneck</a></li>
-<li><a href="#6-strategic-recommendations"
-id="toc-6-strategic-recommendations">6. Strategic Recommendations</a>
-<ul>
-<li><a
-href="#61-for-streaming-platforms-spotify-apple-music-amazon-music-youtube-music-deezer"
-id="toc-61-for-streaming-platforms-spotify-apple-music-amazon-music-youtube-music-deezer">6.1
-For streaming platforms (Spotify, Apple Music, Amazon Music, YouTube
-Music, Deezer)</a></li>
-<li><a href="#62-for-major-labels-universal-sony-warner"
-id="toc-62-for-major-labels-universal-sony-warner">6.2 For major labels
-(Universal, Sony, Warner)</a></li>
-<li><a href="#63-for-independent-artists-managers-and-distributors"
-id="toc-63-for-independent-artists-managers-and-distributors">6.3 For
-independent artists, managers, and distributors</a></li>
-<li><a
-href="#64-for-ai-music-platforms-suno-udio-and-licensed-successors"
-id="toc-64-for-ai-music-platforms-suno-udio-and-licensed-successors">6.4
-For AI music platforms (Suno, Udio, and licensed successors)</a></li>
-</ul></li>
-<li><a href="#7-limitations" id="toc-7-limitations">7.
-Limitations</a></li>
-<li><a href="#8-future-work" id="toc-8-future-work">8. Future
-Work</a></li>
-<li><a href="#9-conclusion" id="toc-9-conclusion">9. Conclusion</a></li>
-<li><a href="#10-sources" id="toc-10-sources">10. Sources</a></li>
-</ul></li>
-</ul>
-</nav>
-<h1 id="signal-vs-noise">Signal vs. Noise</h1>
+<h1 id="signal-vs.-noise">Signal vs. Noise</h1>
 <h3
 id="quantifying-the-discovery-bottleneck-in-the-streaming-era-and-what-the-industry-should-measure-instead">Quantifying
 the Discovery Bottleneck in the Streaming Era, and What the Industry
 Should Measure Instead</h3>
 <p><strong>Author:</strong> Rebecca Wu <strong>Date:</strong> August
-2026 <strong>Repository:</strong> <a
-href="https://github.com/Reby0318/music-market-intelligence">https://github.com/Reby0318/music-market-intelligence</a>
+2026 <strong>Repository:</strong>
+https://github.com/Reby0318/music-market-intelligence
 <strong>Data:</strong> Billboard Hot 100, 355,087 song-weeks, 4 Aug 1958
 – 22 Aug 2026 <strong>Corrected:</strong> December 2026 (chart-rule
-effect, week-8 sample and measures; see §7) <strong>Tools:</strong>
-Python (standard library only), Microsoft Excel</p>
+effect, week-8 sample and measures, and the debut result; see §4.5 and
+§7) <strong>Tools:</strong> Python (standard library only), Microsoft
+Excel</p>
 <hr />
 <h2 id="executive-summary">Executive Summary</h2>
 <p>The recorded music business is growing — global revenues reached
@@ -316,7 +226,7 @@ consequential decision in the industry — what to sign, what to playlist,
 what to market, what to pay out, what catalog to license to an AI model
 — rests on a demand signal that has become noisy, gameable, and
 increasingly synthetic.</p>
-<p>This paper measures how far that signal has degraded, using the one
+<p>This paper measures how that signal has changed, using the one
 continuous, free, public record of ranked consumer demand that spans
 both the physical and streaming eras: 68 years of the Billboard Hot
 100.</p>
@@ -346,25 +256,21 @@ reaching the Top 10 for the first time fell to <strong>14 in
 2025</strong>, the lowest count since 2010–2011, against a 1960s
 baseline of ~50.</li>
 </ol>
-<p><strong>The actionable result:</strong> the metric the industry leans
-on hardest is the one that predicts least. Across all 1,652 Top 40 hits
-that debuted in 2018–2024, <strong>a better debut went with a slightly
-shorter run (r = +0.28). Among the 947 that lasted eight weeks, week-8
-rank picks out the songs that reach 26 weeks far better than debut rank
-does (AUC 0.70 against 0.47, where 0.50 is a coin flip).</strong> Songs
-still holding near their early peak at week eight go on to have a
-26-week run <strong>47% of the time; those that have collapsed do so
-only 17% of the time — a 2.7× difference (95% range 1.9× to
-4.5×).</strong></p>
-<p><strong>Recommendation:</strong> shift the primary evaluation metric
-from <em>release-week velocity</em> to <em>post-peak retention</em>.
-This paper proposes a <strong>Week-8 Retention Ratio</strong>, and a
-segmentation model that operationalise the shift for A&amp;R, playlist,
-and catalog-acquisition teams.</p>
+<p><strong>The actionable result:</strong> a high debut helps, but week
+eight tells you far more. Among 1,184 songs that debuted in the Top 40
+in 2018–2024, chart rank picks the lasting song from a pair <strong>72
+times in 100 at debut and 95 times in 100 at week eight</strong> (AUC
+0.72 and 0.95, where 0.50 is a coin flip). The same test on 182 newer
+songs gave the same two scores.</p>
+<p><strong>Recommendation:</strong> treat the debut as a hint, check
+again at week four, and make the largest spending decisions at week
+eight. This paper also proposes a <strong>Week-8 Retention
+Ratio</strong> and a segmentation model that A&amp;R, playlist and
+catalog-acquisition teams can read at a glance.</p>
 <hr />
-<h2 id="1-the-problem-the-industry-actually-needs-to-solve">1. The
-Problem the Industry Actually Needs to Solve</h2>
-<h3 id="11-the-market-is-healthy-the-signal-is-not">1.1 The market is
+<h2 id="the-problem-the-industry-actually-needs-to-solve">1. The Problem
+the Industry Actually Needs to Solve</h2>
+<h3 id="the-market-is-healthy-the-signal-is-not">1.1 The market is
 healthy; the signal is not</h3>
 <p>It is easy to look at headline numbers and conclude nothing is wrong.
 Paid subscription streaming grew 8.8% in 2025 and now accounts for 52.4%
@@ -373,7 +279,7 @@ accounts worldwide. Every region grew, four of them by double digits,
 led by Latin America at +17.1% (IFPI, 2026).</p>
 <p>But underneath, the mechanics of how value is discovered and assigned
 have broken down in four connected ways.</p>
-<h3 id="12-problem-one-supply-has-become-infinite-attention-has-not">1.2
+<h3 id="problem-one-supply-has-become-infinite-attention-has-not">1.2
 Problem one: supply has become infinite, attention has not</h3>
 <p>Luminate's 2025 year-end data describes a market that has stopped
 functioning as a marketplace at the tail:</p>
@@ -424,7 +330,7 @@ for <strong>49.4%</strong> of all streaming. And most tellingly,
 <strong>streaming of <em>current</em> music — releases 18 months old or
 newer — actually declined 1.6% in 2025</strong> even as total streaming
 grew nearly 10%. Growth is coming from catalog, not from new music.</p>
-<h3 id="13-problem-two-a-growing-share-of-the-signal-is-not-human">1.3
+<h3 id="problem-two-a-growing-share-of-the-signal-is-not-human">1.3
 Problem two: a growing share of the signal is not human</h3>
 <p>Deezer began publishing AI-upload detection data in 2025, and the
 trajectory is the single most striking statistic in the industry:</p>
@@ -459,7 +365,7 @@ trajectory is the single most striking statistic in the industry:</p>
 streams are detected as fraudulent and demonetised</strong>. The purpose
 of most of this content is not to be listened to. It is to harvest
 royalties.</p>
-<h3 id="14-problem-three-fraud-is-a-structural-tax-not-an-edge-case">1.4
+<h3 id="problem-three-fraud-is-a-structural-tax-not-an-edge-case">1.4
 Problem three: fraud is a structural tax, not an edge case</h3>
 <p>Because streaming royalties are paid from a fixed monthly pool, every
 fraudulent stream is a direct transfer away from legitimate
@@ -481,7 +387,7 @@ legitimate niche and emerging artists. This is what a broken
 verification layer forces: platforms cannot cheaply tell real small
 artists from fake ones, so they treat both the same.</p>
 <h3
-id="15-problem-four-the-ai-licensing-settlement-makes-signal-quality-a-balance-sheet-issue">1.5
+id="problem-four-the-ai-licensing-settlement-makes-signal-quality-a-balance-sheet-issue">1.5
 Problem four: the AI licensing settlement makes signal quality a
 balance-sheet issue</h3>
 <p>The 2025–2026 wave of settlements changed the question from
@@ -495,7 +401,7 @@ unresolved as of April 2026.</p>
 knowing which recordings command <strong>durable</strong> demand rather
 than transient or manufactured attention. The verification problem is
 now priced into transactions.</p>
-<h3 id="16-the-problem-stated-precisely">1.6 The problem, stated
+<h3 id="the-problem-stated-precisely">1.6 The problem, stated
 precisely</h3>
 <blockquote>
 <p><strong>The music industry's critical unsolved problem is that its
@@ -508,7 +414,7 @@ distinction.</strong></p>
 artist-development problem, and the AI-valuation problem. It is the
 problem this project attacks.</p>
 <hr />
-<h2 id="2-research-question-and-hypothesis">2. Research Question and
+<h2 id="research-question-and-hypothesis">2. Research Question and
 Hypothesis</h2>
 <p><strong>Research question.</strong> Has the relationship between
 early commercial performance and durable demand changed measurably over
@@ -520,7 +426,14 @@ metrics have lost predictive power over a song's ultimate value.</p>
 <p><strong>Hypothesis (H2).</strong> As the value of new releases has
 become harder to establish, consumption has shifted toward proven
 catalog, measurably crowding new music off the chart.</p>
-<p><strong>Earlier research.</strong> Lech, Lehmann and Juul (2025) studied 65 years of the same chart. They had already shown that most songs now spend less time on it, that top songs last longer, that fewer new artists get in, and that songs follow a few typical paths. My results on shorter chart runs, types of hits and new artists overlap with theirs. This paper adds a focus on Top 40 songs, a simple four-type model based on speed and length of run, and a test of which early week best picks out lasting songs.</p>
+<p><strong>Earlier research.</strong> Lech, Lehmann and Juul (2025)
+studied 65 years of the same chart. They had already shown that most
+songs now spend less time on it, that top songs last longer, that fewer
+new artists get in, and that songs follow a few typical paths. My
+results on shorter chart runs, types of hits and new artists overlap
+with theirs. This paper adds a focus on Top 40 songs, a simple four-type
+model based on speed and length of run, and a test of which early week
+best picks out lasting songs.</p>
 <p><strong>Why the Hot 100 is the right instrument.</strong> Stream
 counts are not comparable across decades — the units changed.
 <strong>Chart rank is a relative measure of demand within a market at a
@@ -528,9 +441,13 @@ point in time</strong>, so 1975 and 2025 remain comparable. It is also
 the only complete, free, login-free demand record covering both eras,
 which makes this analysis fully reproducible by anyone.</p>
 <hr />
-<h2 id="3-data-and-method">3. Data and Method</h2>
-<h3 id="31-source">3.1 Source</h3>
+<h2 id="data-and-method">3. Data and Method</h2>
+<h3 id="source">3.1 Source</h3>
 <table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
 <tbody>
 <tr>
 <td>Dataset</td>
@@ -555,10 +472,14 @@ which makes this analysis fully reproducible by anyone.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="32-cleaning">3.2 Cleaning</h3>
+<h3 id="cleaning">3.2 Cleaning</h3>
 <p>A three-script Python pipeline using <strong>only the standard
 library</strong>, so it runs on any machine with no installation:</p>
 <table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
 <thead>
 <tr>
 <th>Script</th>
@@ -602,8 +523,13 @@ therefore splits <strong>only</strong> on explicit guest joiners
 <code>vs.</code>), accepting that a genuine duo billing is counted as
 one act. This error was caught by inspecting the top of the artist table
 and is documented in §7.</p>
-<h3 id="33-the-five-kpis">3.3 The five KPIs</h3>
+<h3 id="the-five-kpis">3.3 The five KPIs</h3>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr>
 <th>KPI</th>
@@ -642,10 +568,15 @@ and is documented in §7.</p>
 <p>KPIs 1–3 are <strong>cohort</strong> measures (they follow songs that
 debuted in a given year). KPIs 4–5 are <strong>within-year</strong>
 measures. This distinction matters for censoring, below.</p>
-<h3 id="34-segmentation-model">3.4 Segmentation model</h3>
+<h3 id="segmentation-model">3.4 Segmentation model</h3>
 <p>Every Top 40 song is placed in a 2×2 on speed-to-peak (fast = peaked
 within 2 weeks) against longevity (long = 20+ weeks on chart):</p>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr>
 <th></th>
@@ -669,7 +600,7 @@ developing hit</td>
 </tr>
 </tbody>
 </table>
-<h3 id="35-right-censoring-guard">3.5 Right-censoring guard</h3>
+<h3 id="right-censoring-guard">3.5 Right-censoring guard</h3>
 <p>A song still climbing the chart on the dataset's last day has not
 finished its run, which biases its cohort's half-life and durability
 downward. The pipeline flags the two most recent chart years
@@ -679,9 +610,9 @@ completeness and marked provisional. Note that this affects KPIs 1–3
 only; KPIs 4 and 5 are complete for 2025 (a full 52-week year) and
 partial for 2026 (34 weeks).</p>
 <hr />
-<h2 id="4-findings">4. Findings</h2>
-<h3 id="41-finding-1--hits-now-arrive-pre-peaked">4.1 Finding 1 — Hits
-now arrive pre-peaked</h3>
+<h2 id="findings">4. Findings</h2>
+<h3 id="finding-1-hits-now-arrive-pre-peaked">4.1 Finding 1 — Hits now
+arrive pre-peaked</h3>
 <table>
 <thead>
 <tr>
@@ -790,10 +721,17 @@ never ends a run before week 20.</p>
 <p>The two findings together describe a market in which a song's
 commercial life is compressed into its launch, and everything after
 launch is decay.</p>
-<h3 id="42-finding-2--the-developing-hit-has-been-hollowed-out">4.2
-Finding 2 — The developing hit has been hollowed out</h3>
+<h3 id="finding-2-the-developing-hit-has-been-hollowed-out">4.2 Finding
+2 — The developing hit has been hollowed out</h3>
 <p>Lifecycle segment mix of Top 40 songs by era:</p>
 <table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
 <thead>
 <tr>
 <th>Era</th>
@@ -854,7 +792,7 @@ runs in Hot 100 history are almost all recent: <em>Lose Control</em>
 (Benson Boone, 89). Meanwhile the majority spike and vanish. What has
 disappeared is the <strong>middle</strong>: the ordinary developing hit
 that used to be the industry's training ground for building careers.</p>
-<h3 id="43-finding-3--catalog-is-crowding-out-new-music">4.3 Finding 3 —
+<h3 id="finding-3-catalog-is-crowding-out-new-music">4.3 Finding 3 —
 Catalog is crowding out new music</h3>
 <table>
 <thead>
@@ -941,10 +879,23 @@ and playlist reinforcement means proven catalog re-enters and holds —
 space that new releases used to occupy. It is the chart-level expression
 of Luminate's finding that current-music streaming <em>declined</em>
 1.6% in a year when total streaming grew 9.6%.</p>
-<h3 id="44-finding-4--fewer-artists-are-breaking-through">4.4 Finding 4
-— Fewer artists are breaking through</h3>
+<h3 id="finding-4-fewer-artists-are-breaking-through">4.4 Finding 4 —
+Fewer artists are breaking through</h3>
 <p>Artists reaching the Top 10 for the first time in their careers:</p>
 <table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+</colgroup>
 <thead>
 <tr>
 <th>Year</th>
@@ -983,74 +934,110 @@ highest catalog-crowding reading in the series. Fewer slots turn over,
 so fewer newcomers get in. The number of distinct #1 songs tells the
 same story: <strong>10 in 2025</strong>, against 27 in 1965 and 35 in
 1975.</p>
-<h3
-id="45-finding-5--the-metric-the-industry-trusts-most-predicts-least">4.5
-Finding 5 — The metric the industry trusts most predicts least</h3>
+<h3 id="finding-5-the-debut-helps-but-week-eight-tells-you-far-more">4.5
+Finding 5 — The debut helps, but week eight tells you far more</h3>
 <p>If demand is front-loaded, the practical question becomes:
 <strong>which early signal actually forecasts durability?</strong></p>
-<p>Testing every Top 40 song that debuted between 2018 and 2024 and
-survived at least eight weeks (n = 947), correlating chart position in
-each early week against eventual total chart run:</p>
+<p>The test uses every non-holiday song that debuted in the Top 40,
+chosen only by what is known on day one. A song lasts if it spends 26 or
+more of its first 39 weeks on the chart. Songs that leave the chart
+early stay in the test.</p>
 <table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
 <thead>
 <tr>
-<th>Early signal</th>
-<th>Correlation with total chart run</th>
-<th>AUC for reaching 26+ weeks</th>
+<th>Rank used</th>
+<th>2018–2024 (n = 1,184)</th>
+<th>January 2025 to April 2026 (n = 182)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Debut rank (week 1)</strong></td>
-<td><strong>+0.104</strong></td>
-<td><strong>0.47</strong></td>
+<td><strong>Debut</strong></td>
+<td><strong>0.72</strong> (0.66 to 0.77)</td>
+<td><strong>0.72</strong> (0.59 to 0.81)</td>
 </tr>
 <tr>
-<td>Rank at week 2</td>
-<td>+0.010</td>
-<td>0.51</td>
+<td>Week 2</td>
+<td>0.86</td>
+<td>0.83</td>
 </tr>
 <tr>
-<td>Rank at week 4</td>
-<td>−0.160</td>
-<td>0.59</td>
+<td>Week 4</td>
+<td>0.92</td>
+<td>0.89</td>
 </tr>
 <tr>
-<td>Rank at week 6</td>
-<td>−0.306</td>
-<td>0.66</td>
+<td>Week 6</td>
+<td>0.93</td>
+<td>0.94</td>
 </tr>
 <tr>
-<td><strong>Rank at week 8</strong></td>
-<td><strong>−0.393</strong></td>
-<td><strong>0.70</strong></td>
-</tr>
-<tr>
-<td>Week-8 Retention Ratio (defined below)</td>
-<td>−0.202</td>
-<td>0.67</td>
+<td><strong>Week 8</strong></td>
+<td><strong>0.95</strong> (0.93 to 0.96)</td>
+<td><strong>0.95</strong> (0.91 to 0.98)</td>
 </tr>
 </tbody>
 </table>
-<p>AUC is the chance that a song reaching 26 weeks scores better on the
-signal than one that does not. A coin flip scores 0.50 and a perfect
-signal 1.00.</p>
-<p>Because rank is inverted (1 is best), a negative correlation is the
-intuitive one: a better position predicts a longer run. <strong>Debut
-rank's correlation is not merely weak, it is positive — a stronger debut
-is very slightly associated with a <em>shorter</em> life.</strong> Debut
-position does no better than a coin flip at picking lasting songs (AUC
-0.47); week-8 position does clearly better (0.70). Across all 1,652
-hits, including those that left before week eight, the debut correlation
-is <strong>+0.28</strong>: high debuts are more often short-lived
-spikes. Week-8 rank alone scores slightly higher than the retention
-ratio, so the ratio's advantage is that it is easy to read, not that it
-predicts best.</p>
-<p>Turning this into a decision rule, define the <strong>Week-8
+<p>These numbers are AUC: the chance that a lasting song ranks above one
+that didn't last. A coin flip scores 0.50 and a perfect signal 1.00.
+Ranges come from resampling artists.</p>
+<table>
+<thead>
+<tr>
+<th>Debut position</th>
+<th>2018–2024</th>
+<th>January 2025 to April 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No. 1–10</td>
+<td>78 of 310 lasted (25%)</td>
+<td>15 of 36 (42%)</td>
+</tr>
+<tr>
+<td>No. 11–20</td>
+<td>23 of 287 (8%)</td>
+<td>7 of 33 (21%)</td>
+</tr>
+<tr>
+<td>No. 21–40</td>
+<td>33 of 587 (6%)</td>
+<td>10 of 113 (9%)</td>
+</tr>
+</tbody>
+</table>
+<p>So a Top 10 debut is a good sign, though most of those songs still
+don't last. By week four the picture is much clearer, and by week eight
+it is clearer still.</p>
+<p><strong>Has the debut lost value over time?</strong> Hypothesis H1
+(§3) expected so. The data shows no sign of it. Across every Hot 100
+debut, the debut scores between 0.57 and 0.60 in each period since 1991,
+while week 8 rises from 0.83 to 0.93. Hits do peak earlier (§4.1), but
+the debut is not a worse guide than before.</p>
+<p><strong>Correction, December 26, 2026.</strong> Earlier versions of
+this section said the debut was no better than a coin flip (AUC 0.47)
+and that better debuts went with shorter runs (r = +0.28). Both were
+wrong. They came from testing only songs that reached the Top 40 at some
+point, so low debuts that went nowhere were left out.</p>
+<p>For a measure that is easy to read, define the <strong>Week-8
 Retention Ratio</strong> = <em>(rank at week 8) ÷ (best rank achieved in
 weeks 1–4)</em>. A ratio near 1.0 means a song is holding its peak; 5.0
 means it has fallen to a fifth of its early standing.</p>
+<p>The table uses the 947 songs from 2018–2024 that reached the Top 40
+at some point and lasted at least eight weeks.</p>
 <table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
 <thead>
 <tr>
 <th>Retention quintile</th>
@@ -1095,26 +1082,26 @@ means it has fallen to a fifth of its early standing.</p>
 <p>A song in the top retention quintile is <strong>2.7× more
 likely</strong> to become a durable, 26-week asset than one in the
 bottom quintile. Resampling by artist gives a 95% range of 1.9× to 4.5×.
-This has not yet been tested on songs outside the 2018–2024 group. The
-separation is available <strong>eight weeks after release</strong> —
-early enough to reallocate marketing spend, playlist pitches, and tour
-and sync investment.</p>
+Week-8 rank on its own predicts better than this ratio, so the ratio's
+advantage is that it is easy to explain. The separation is available
+<strong>eight weeks after release</strong> — early enough to reallocate
+marketing spend, playlist pitches, and tour and sync investment.</p>
 <hr />
-<h2 id="5-interpretation-the-discovery-bottleneck">5. Interpretation:
-The Discovery Bottleneck</h2>
+<h2 id="interpretation-the-discovery-bottleneck">5. Interpretation: The
+Discovery Bottleneck</h2>
 <p>The five findings describe one mechanism.</p>
 <p><strong>Distribution became free, so supply became infinite</strong>
 — 106,000 tracks a day, half of them now machine-generated.
 <strong>Discovery became algorithmic</strong>, and algorithms reward
 immediate engagement, so promotional effort concentrated into release
 week. <strong>Release-week concentration produced front-loaded demand
-curves</strong> — 72.7% of hits peaking on debut — which
-<strong>destroyed the informational content of early metrics</strong>.
-With early signals unreliable and new releases decaying in weeks,
-<strong>capital rationally retreated to proven catalog</strong>, which
-now holds 7.9% of chart slots year-round and 21.2% of the December
-chart. Catalog occupying the chart <strong>leaves fewer slots for
-newcomers</strong> — 14 first-time Top 10 acts in 2025.</p>
+curves</strong> — 72.7% of hits peaking on debut — so <strong>a
+first-week peak no longer sets a lasting hit apart</strong>. With new
+releases decaying in weeks, <strong>capital rationally retreated to
+proven catalog</strong>, which now holds 7.9% of chart slots year-round
+and 21.2% of the December chart. Catalog occupying the chart
+<strong>leaves fewer slots for newcomers</strong> — 14 first-time Top 10
+acts in 2025.</p>
 <p>This is a bottleneck, not a decline. Demand is healthy; revenues grew
 6.4%. What has failed is the <strong>matching layer</strong> between
 infinite supply and finite attention. And a matching layer that cannot
@@ -1126,9 +1113,9 @@ detection, AI-content labelling, artist development, playlist strategy,
 and catalog valuation are all applications of the same missing
 capability: <strong>measuring durable human demand.</strong></p>
 <hr />
-<h2 id="6-strategic-recommendations">6. Strategic Recommendations</h2>
+<h2 id="strategic-recommendations">6. Strategic Recommendations</h2>
 <h3
-id="61-for-streaming-platforms-spotify-apple-music-amazon-music-youtube-music-deezer">6.1
+id="for-streaming-platforms-spotify-apple-music-amazon-music-youtube-music-deezer">6.1
 For streaming platforms (Spotify, Apple Music, Amazon Music, YouTube
 Music, Deezer)</h3>
 <ol type="1">
@@ -1155,14 +1142,14 @@ definition. Retention segmentation identifies exactly who those
 listeners are and what they persist with — the necessary input for a
 tier that has so far been defined by perks rather than by evidence.</li>
 </ol>
-<h3 id="62-for-major-labels-universal-sony-warner">6.2 For major labels
+<h3 id="for-major-labels-universal-sony-warner">6.2 For major labels
 (Universal, Sony, Warner)</h3>
 <ol type="1">
 <li><strong>Move the A&amp;R decision gate from week 1 to week
 8.</strong> Signing and marketing escalation triggered by debut
-performance rests on a signal no better than a coin flip (AUC 0.47).
-Rebuild the gate on retention. This is a scheduling change, not a
-technology purchase.</li>
+performance rests on a useful but incomplete signal (AUC 0.72, against
+0.95 at week 8). Check at week 4 (0.92) and keep the largest commitments
+for week 8. This is a scheduling change, not a technology purchase.</li>
 <li><strong>Budget explicitly against the Spike.</strong> If 55.6% of
 Top 40 songs are now Spikes and only 12.1% are Instant Standards,
 marketing plans that assume a long tail are mispriced for the majority
@@ -1178,22 +1165,22 @@ work. Durability metrics — retention, re-entry behaviour, seasonal
 persistence — describe which recordings hold value; cumulative stream
 counts, inflated by an era of fraud, do not.</li>
 </ol>
-<h3 id="63-for-independent-artists-managers-and-distributors">6.3 For
+<h3 id="for-independent-artists-managers-and-distributors">6.3 For
 independent artists, managers, and distributors</h3>
 <ol type="1">
-<li><strong>Stop optimising for release day.</strong> The evidence says
-debut position carries almost no information about outcomes.
-Concentrating an entire budget into week 1 buys the least predictive
-part of the curve.</li>
+<li><strong>Stop optimising for release day.</strong> A high debut
+helps, but in 2018–2024 only 25% of Top 10 debuts lasted. Spending an
+entire budget in week 1 commits it before the better evidence
+arrives.</li>
 <li><strong>Hold budget for weeks 4–12.</strong> That is where the
-separation between a 48% and a 17% chance of durability actually becomes
+separation between a 47% and a 17% chance of durability actually becomes
 visible, and where reallocating spend can still change the outcome.</li>
 <li><strong>Treat catalog as an asset with a season.</strong> With 21.2%
 of the December chart held by five-year-old songs, seasonal and
 evergreen re-marketing of existing recordings is a higher-return
 activity than it was even five years ago.</li>
 </ol>
-<h3 id="64-for-ai-music-platforms-suno-udio-and-licensed-successors">6.4
+<h3 id="for-ai-music-platforms-suno-udio-and-licensed-successors">6.4
 For AI music platforms (Suno, Udio, and licensed successors)</h3>
 <ol type="1">
 <li><strong>Adopt provenance labelling before it is imposed.</strong>
@@ -1206,7 +1193,7 @@ is not a demand signal — it is a cost centre for everyone in the chain,
 including the generators.</li>
 </ol>
 <hr />
-<h2 id="7-limitations">7. Limitations</h2>
+<h2 id="limitations">7. Limitations</h2>
 <p>Stated plainly, because they bound what these findings support.</p>
 <ol type="1">
 <li><strong>The Hot 100 is a US chart.</strong> Findings describe the US
@@ -1232,11 +1219,13 @@ concentrate. External sources are used for that layer.</li>
 &amp; Swae Lee" is one act here. This slightly understates collaboration
 counts and breakthrough counts, since an artist first appearing via a
 shared billing is not counted separately.</li>
-<li><strong>The week-8 analysis conditions on survival.</strong> Only
-songs that lasted at least eight weeks can be measured at week eight (n
-= 947), so those figures describe songs that survived, not all releases.
-An earlier version of this paper reported n = 1,004 and described the
-week-8 group as all Top 40 hits; both are corrected here.</li>
+<li><strong>Later weeks always know more.</strong> Part of week 8's
+advantage is that songs already off the chart rarely return, so the real
+choice is how long a team can wait. The newer group is small (182 songs,
+32 lasted). The retention table covers only songs that lasted eight
+weeks (n = 947). An earlier version of this paper reported n = 1,004 and
+described the week-8 group as all Top 40 hits; both are corrected
+here.</li>
 <li><strong>The 20-week removal rule cuts runs short.</strong> Many runs
 that end at week 20 would have continued without it (§4.1). A survival
 model that treats those runs as cut off is the right next step.</li>
@@ -1248,7 +1237,7 @@ turn. It should not be read either way until 2027 data closes it.</li>
 predicts durability; it does not establish what causes durability.</li>
 </ol>
 <hr />
-<h2 id="8-future-work">8. Future Work</h2>
+<h2 id="future-work">8. Future Work</h2>
 <ol type="1">
 <li><strong>Add a global layer.</strong> The Spotify Top 50 daily charts
 for 73 countries (Kaggle, free) would test whether front-loading is a US
@@ -1264,16 +1253,16 @@ proxy for value. Pairing it with royalty or sync-licensing data would
 convert it into a financial forecasting metric.</li>
 </ol>
 <hr />
-<h2 id="9-conclusion">9. Conclusion</h2>
-<p>The recorded music industry is growing and simultaneously losing its
-ability to tell what is working. Sixty-eight years of chart data show a
-market that has moved from <em>building</em> hits to <em>launching</em>
-them: 72.7% of Top 40 hits now peak in week one, their median chart life
-has fallen from 20–22 weeks to 7, and the developing hit that once made
-up 72% of the market now makes up 26%. In its place, proven catalog has
-taken 7.9% of the chart year-round and over a fifth of it each December,
-while the number of artists breaking into the Top 10 fell to 14 in
-2025.</p>
+<h2 id="conclusion">9. Conclusion</h2>
+<p>The recorded music industry is growing, but a strong first week still
+leaves the main question open: will the song last? Sixty-eight years of
+chart data show a market that has moved from <em>building</em> hits to
+<em>launching</em> them: 72.7% of Top 40 hits now peak in week one,
+their median chart life has fallen from 20–22 weeks to 7, and the
+developing hit that once made up 72% of the market now makes up 26%. In
+its place, proven catalog has taken 7.9% of the chart year-round and
+over a fifth of it each December, while the number of artists breaking
+into the Top 10 fell to 14 in 2025.</p>
 <p>Against that backdrop, 106,000 new tracks a day and an upload stream
 that is now more than half machine-generated are not the disease. They
 are what happens when the cost of supply falls to zero and no reliable
@@ -1281,64 +1270,56 @@ verification layer exists.</p>
 <p>The industry's most valuable unsolved problem is measurement:
 <strong>separating durable human demand from manufactured
 attention.</strong> This analysis shows that the separation is
-achievable with data companies already hold, that the metric currently
-relied on predicts lasting hits no better than a coin flip, and that a
-better one is available eight weeks after release.</p>
+achievable with data companies already hold, that the debut is a useful
+but incomplete guide, and that a much better one is available eight
+weeks after release.</p>
 <p>The scarce resource is no longer music. It is proof that anyone
 actually wants it.</p>
 <hr />
-<h2 id="10-sources">10. Sources</h2>
-<p><strong>Primary data</strong></p>
-<ul>
-<li>Billboard Hot 100 complete weekly archive — <a
-href="https://github.com/utdata/rwd-billboard-data">https://github.com/utdata/rwd-billboard-data</a></li>
-</ul>
-<p><strong>Earlier research</strong></p>
-<ul>
-<li>Lech, M. E., Lehmann, S., &amp; Juul, J. L. (2025). Is it getting harder to make a hit? Evidence from 65 years of US music chart history. EPJ Data Science. <a href="https://doi.org/10.1140/epjds/s13688-025-00571-9">https://doi.org/10.1140/epjds/s13688-025-00571-9</a></li>
-</ul>
-<p><strong>Industry data and reporting</strong></p>
-<ul>
-<li>IFPI, <em>Global Music Report 2026</em> — <a
-href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/</a></li>
-<li>Music Business Worldwide, "Global recorded music revenues hit $31.7B
-in 2025, up 6.4% YoY; paid subscriptions reach 837M" — <a
-href="https://www.musicbusinessworldwide.com/global-recorded-music-revenues-hit-31-7bn-in-2025-up-6-4-yoy-users-of-paid-music-subscriptions-reach-837m/">https://www.musicbusinessworldwide.com/global-recorded-music-revenues-hit-31-7bn-in-2025-up-6-4-yoy-users-of-paid-music-subscriptions-reach-837m/</a></li>
-<li>Luminate, <em>2025 Year-End Music Report</em> — <a
-href="https://luminatedata.com/reports/yearend-music-industry-report-2025/">https://luminatedata.com/reports/yearend-music-industry-report-2025/</a></li>
-<li>Music Ally, "5.1tn annual music streams… but 120.5m tracks had 10 or
-fewer" — <a
-href="https://musically.com/2026/01/15/5-1tn-annual-music-streams-but-120-5m-tracks-had-10-or-fewer/">https://musically.com/2026/01/15/5-1tn-annual-music-streams-but-120-5m-tracks-had-10-or-fewer/</a></li>
-<li>Deezer Newsroom, "AI music tops 50% of daily uploads" (July 2026) —
-<a
-href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/">https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/</a></li>
-<li>Deezer Newsroom, "AI-generated tracks represent 44% of new uploaded
-music" (April 2026) — <a
-href="https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/">https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/</a></li>
-<li>TechCrunch, "Music streamer Deezer says more than 50% of daily
-uploads are AI-generated" — <a
-href="https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/">https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/</a></li>
-<li>WIPO Magazine, "How AI-generated songs are fueling the rise of
-streaming farms" — <a
-href="https://www.wipo.int/en/web/wipo-magazine/articles/how-ai-generated-songs-are-fueling-the-rise-of-streaming-farms-74310">https://www.wipo.int/en/web/wipo-magazine/articles/how-ai-generated-songs-are-fueling-the-rise-of-streaming-farms-74310</a></li>
-<li>Forbes, "How AI-Generated Music Became A $4 Billion Fraud Machine" —
-<a
-href="https://www.forbes.com/sites/virginieberger/2026/05/05/how-ai-generated-music-became-a-4-billion-fraud-machine/">https://www.forbes.com/sites/virginieberger/2026/05/05/how-ai-generated-music-became-a-4-billion-fraud-machine/</a></li>
-<li>Music Business Worldwide, "Changes to Spotify's royalty model,
-including the 1,000 annual streams policy, are officially live" — <a
-href="https://www.musicbusinessworldwide.com/changes-to-spotifys-royalty-model-including-the-1000-annual-streams-royalty-policy-are-officially-live/">https://www.musicbusinessworldwide.com/changes-to-spotifys-royalty-model-including-the-1000-annual-streams-royalty-policy-are-officially-live/</a></li>
-<li>Spotify for Artists, <em>Royalties Guide</em> — <a
-href="https://artists.spotify.com/royalties-guide">https://artists.spotify.com/royalties-guide</a></li>
-<li>Music Business Worldwide, "Warner Music Group strikes 'landmark'
-deal with Suno" — <a
-href="https://www.musicbusinessworldwide.com/warner-music-group-settles-with-suno-strikes-first-of-its-kind-deal-with-ai-song-generator/">https://www.musicbusinessworldwide.com/warner-music-group-settles-with-suno-strikes-first-of-its-kind-deal-with-ai-song-generator/</a></li>
-<li>Music Business Worldwide, "Spotify to launch 'Music Pro' service
-with superfan perks" — <a
-href="https://www.musicbusinessworldwide.com/spotify-to-launch-music-pro-service-with-superfan-perks-like-early-access-tickets-and-ai-remix-tool-for-up-to-5-99-more-per-month-report/">https://www.musicbusinessworldwide.com/spotify-to-launch-music-pro-service-with-superfan-perks-like-early-access-tickets-and-ai-remix-tool-for-up-to-5-99-more-per-month-report/</a></li>
-<li>Music Business Worldwide, "Quarter of a billion tracks now sit on
-music streaming services" — <a
-href="https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end/">https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end/</a></li>
-</ul>
+<h2 id="sources">10. Sources</h2>
+<p><strong>Primary data</strong> - Billboard Hot 100 complete weekly
+archive — https://github.com/utdata/rwd-billboard-data</p>
+<p><strong>Earlier research</strong> - Lech, M. E., Lehmann, S., &amp;
+Juul, J. L. (2025). Is it getting harder to make a hit? Evidence from 65
+years of US music chart history. EPJ Data Science.
+https://doi.org/10.1140/epjds/s13688-025-00571-9</p>
+<p><strong>Industry data and reporting</strong> - IFPI, <em>Global Music
+Report 2026</em> —
+https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/
+- Music Business Worldwide, "Global recorded music revenues hit $31.7B
+in 2025, up 6.4% YoY; paid subscriptions reach 837M" —
+https://www.musicbusinessworldwide.com/global-recorded-music-revenues-hit-31-7bn-in-2025-up-6-4-yoy-users-of-paid-music-subscriptions-reach-837m/
+- Luminate, <em>2025 Year-End Music Report</em> —
+https://luminatedata.com/reports/yearend-music-industry-report-2025/ -
+Music Ally, "5.1tn annual music streams… but 120.5m tracks had 10 or
+fewer" —
+https://musically.com/2026/01/15/5-1tn-annual-music-streams-but-120-5m-tracks-had-10-or-fewer/
+- Deezer Newsroom, "AI music tops 50% of daily uploads" (July 2026) —
+https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/
+- Deezer Newsroom, "AI-generated tracks represent 44% of new uploaded
+music" (April 2026) —
+https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/
+- TechCrunch, "Music streamer Deezer says more than 50% of daily uploads
+are AI-generated" —
+https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/
+- WIPO Magazine, "How AI-generated songs are fueling the rise of
+streaming farms" —
+https://www.wipo.int/en/web/wipo-magazine/articles/how-ai-generated-songs-are-fueling-the-rise-of-streaming-farms-74310
+- Forbes, "How AI-Generated Music Became A $4 Billion Fraud Machine" —
+https://www.forbes.com/sites/virginieberger/2026/05/05/how-ai-generated-music-became-a-4-billion-fraud-machine/
+- Music Business Worldwide, "Changes to Spotify's royalty model,
+including the 1,000 annual streams policy, are officially live" —
+https://www.musicbusinessworldwide.com/changes-to-spotifys-royalty-model-including-the-1000-annual-streams-royalty-policy-are-officially-live/
+- Spotify for Artists, <em>Royalties Guide</em> —
+https://artists.spotify.com/royalties-guide - Music Business Worldwide,
+"Warner Music Group strikes 'landmark' deal with Suno" —
+https://www.musicbusinessworldwide.com/warner-music-group-settles-with-suno-strikes-first-of-its-kind-deal-with-ai-song-generator/
+- Music Business Worldwide, "Spotify to launch 'Music Pro' service with
+superfan perks" —
+https://www.musicbusinessworldwide.com/spotify-to-launch-music-pro-service-with-superfan-perks-like-early-access-tickets-and-ai-remix-tool-for-up-to-5-99-more-per-month-report/
+- Music Business Worldwide, "Quarter of a billion tracks now sit on
+music streaming services" —
+https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end/</p>
 <hr />
 <p><em>All figures derived from the Hot 100 in this paper are
 reproducible by running the three scripts in <code>/scripts</code>
