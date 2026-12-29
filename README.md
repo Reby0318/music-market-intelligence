@@ -9,7 +9,7 @@ A business-intelligence analysis of **68 years of Billboard Hot 100 data (355,08
 
 ## The question
 
-The recorded music business grew **6.4% to US$31.7 billion in 2025** — an eleventh straight year of growth (IFPI). Yet **106,000 new tracks now arrive on streaming services every day**, **more than half of everything uploaded to Deezer is AI-generated**, and **streaming fraud drains roughly US$2 billion a year** from royalties.
+The recorded music business grew **6.4% to US$31.7 billion in 2025** — an eleventh straight year of growth (IFPI). Yet **106,000 new tracks now arrive on streaming services every day**, **by mid-2026 more than half of new daily uploads to Deezer were fully AI-generated**, though they drew only 1–3% of streams. Fraud-detection firm Beatdapp estimates that **streaming fraud takes about US$2 billion a year** from royalties.
 
 The industry's binding constraint has flipped from supply to verification. Music is infinite; **trustworthy evidence of durable human demand is scarce**. Signing, playlisting, marketing, royalty payment and AI catalog licensing all depend on a signal that has become noisy, gameable, and increasingly synthetic.
 
@@ -27,7 +27,7 @@ The industry's binding constraint has flipped from supply to verification. Music
 | Chart held by music **over a year old** | under 2% for four decades | **7.9% (2025)** |
 | Artists reaching the **Top 10 for the first time** | ~50/year (1960s) | **14 (2025)** |
 
-\* Billboard removes most songs that fall below No. 50 after 20 weeks. About 35% of 1991–2010 hits end at exactly 20 weeks, so the old figure of 20 partly reflects that rule. The fall to 7 does not: the rule cannot end a run before week 20.
+\* Billboard removes falling songs at set weeks and ranks. Before 25 October 2025 the tiers were 20 weeks below No. 50 and 52 weeks below No. 25; since then they are 20 weeks/No. 50, 26/No. 25, 52/No. 10 and 78/No. 5. No tier ends a run before week 20. About 35% of 1991–2010 hits end at exactly 20 weeks, so the old figure of 20 partly reflects that rule. The fall to 7 does not: the rule cannot end a run before week 20.
 
 **And the finding that matters commercially:** a high debut helps, but week eight tells you far more. Among songs that debuted in the Top 40, chart rank picks the lasting song from a pair **72 times in 100 at debut and 95 times in 100 at week eight**. A coin flip gets 50. The result is the same on newer songs the test had never used.
 
@@ -160,9 +160,9 @@ Deliberately no paid tools, no cloud warehouse, and no third-party Python packag
 Stated up front, because they bound what the findings support:
 
 1. The Hot 100 is a **US chart** — it says nothing about Latin America, MENA or Africa, the fastest-growing markets of 2025.
-2. **Billboard changed its methodology** during the study period (streaming added 2007, video 2013, album-track rules revised ~2019–2021, and the rules for removing older songs tightened in October 2025). The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.
+2. **Billboard changed its methodology** during the study period (streaming added 2007, video 2013, paid streams counted above free ones from 2018, album-track rules revised ~2019–2021, removal rules tightened in October 2025, new stream weights from the chart dated 17 January 2026, and no YouTube data from the chart dated 31 January 2026). The data runs to 22 August 2026, so its last seven months have no YouTube data. The 2018 structural break coincides with the algorithmic era but is not cleanly separable from chart-policy change.
 3. **Rank is relative, not absolute** — it cannot measure the long tail, which is exactly where the AI and fraud problems concentrate.
-4. **Later weeks always know more**, partly because songs that have left the chart by week 8 rarely return. The choice is how long a team can afford to wait. The newer group is small: 182 songs, of which 32 lasted.
+4. **Later weeks always know more**, partly because songs that have left the chart by week 8 rarely return. The choice is how long a team can afford to wait. The newer group is small: 182 songs, of which 32 lasted. It also spans three Billboard changes: the October 2025 removal tiers, the January 2026 stream weights and YouTube's exit.
 5. **The 20-week removal rule shapes chart life.** Runs that end at week 20 may reflect the rule rather than listeners.
 6. The 2025 partial reversion is **unexplained** and should not be read either way until 2027 data closes it.
 

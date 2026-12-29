@@ -17,7 +17,7 @@ PLAN, written December 25, 2026, before any result for newer songs was computed
   It holds if week 8 beats the debut on new songs, and the 95% range of that gap stays above zero.
               Ranges come from resampling whole artists.
   Try to break it
-                a. Billboard drops songs below No. 50 after 20 weeks, which could create the result.
+                a. Billboard's removal rule (20 weeks below No. 50 at its loosest tier) could create the result.
                    Use a target that rule can't touch: 8 or more Top 40 weeks after week 8, within week 20.
                 b. Album releases put many songs on the chart at once. Leave out songs that debuted with
                    four or more others by the same artist.
